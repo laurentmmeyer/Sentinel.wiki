@@ -2,7 +2,7 @@ Welcome to the Sentinel wiki!
 
 # What is Sentinel?
 Wouldn't be great to have an app managing all your instrumented app? Sentinel allows that!
-Sentiel is a android application that is extending the work of [DroidForce](https://github.com/secure-software-engineering/DroidForce)
+Sentinel is a android application that is extending the work of [DroidForce](https://github.com/secure-software-engineering/DroidForce)
 
 Here are the great features:
 

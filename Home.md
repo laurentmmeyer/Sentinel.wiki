@@ -21,12 +21,12 @@ Prohibits instrumented applications from accessing/sending private information (
 Yes
 
 # What is happening to my applications?
-The application file is sent to a server to be instrumented. This entails injecting lines of code where there is a possibility of data leakage. When the application tries to execute one sensible instruction, the decision point of Sentinel is called, and based on the policy the user has created/chosen the request is permitted or denied.
+The application file is sent to a server to be instrumented. This entails injecting lines of code where there is a possibility of data leakage. When the application tries to execute one sensible instruction, the decision point of Sentinel is called, and based on the policy the user has created/chosen, the request is allowed or denied.
 
 # What is a Sink/Source?
-A source is a method susceptible to acquire some private information. [For instance here](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/res/raw/sources.txt)
+A source is a method susceptible to acquire some private information. [For instance here is the default list](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/res/raw/sources.txt)
  
-A sink is a method where private information would escape from the application. [Examples here](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/res/raw/sinks.txt)
+A sink is a method where private information would escape from the application. [List here](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/res/raw/sinks.txt)
 
 # Is it legal?
 Limited to open-source applications
@@ -35,10 +35,12 @@ Limited to open-source applications
 To a server
 
 # Why do I need to uninstall my application before I can install the instrumented version?
-Due to how the Android system handles packages you can not install a application with the same package name twice.
+Due to how the Android system handles packages you can not install a application with the same package name and different certificate <- because we are not the original creators of the applications you instrument, we need to resign them.
 
 # Do I loose any data?
+??
 
 # Why does it not work on devices with KitKat 4.4 and above?
+??
 
 # How can I contribute?

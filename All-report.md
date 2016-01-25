@@ -341,9 +341,8 @@ Here is the 1970's style bash who saved our server:
 ```sh
 #!/bin/bash
 
-# This bash script runs the instrumentation because we could not get a call to the DroidForce project
-# to run the instrumentation correctly.
-# This bash script works because it runs the instrumentation in a process.
+# This bash script is responsible for the instrumentation because of Java bad design.
+# This bash script works because it runs the instrumentation in a standalone process.
 
 clear
 
@@ -365,8 +364,38 @@ echo The APK gets now signed
 # Sign the APK
 jarsigner -verbose -keystore $8 -storepass ${10} -signedjar ${11} $7 $9
 
-echo Previous signatures are now removed from the APK
-#TODO is this needed?
-#Delete previous signatures
+echo The APK gets now aligned
+# Align APK
 zipalign -v 4 ${11} ${12}
 ```
+
+### Where is this server deployed?
+As discussed with Enrico, the server is deployed on the server he gave us on port 443: [http://lapbroyg58.informatik.tu-muenchen.de:443](http://lapbroyg58.informatik.tu-muenchen.de:443).
+
+### What are the other features of the server?
+
+As you can see on the RAML (**Relink to the raml**), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
+ * A list of the instrumented apps that are already instrumented and available on the server to be downloaded.
+ * Of course an endpoint to get the apk corresponding to a given SHA512 Hash.
+ * A file server for app logo, to store and retrieve them.
+
+### How does the server returns the application? The instrumentation can take so much time!
+
+Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet. **SCREENSHOT OF BOTH SCREENS**
+
+Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be reinstrumented. (You can see it on LINK TO Pontus scheme)
+
+### The "PlayStore" feature
+
+We think that in order to have an interesting amount of testers, we need to have a little amount of apps which are instrumented so that the user can understand how precious this instrumentation could be.
+
+Therefore, we tried to instrument few apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy. **SCREENSHOT OF THE PLAY STORE FRAGMENT**
+
+### Limitations of the server
+ * It has an limited amount of RAM like every machine, so we suppose that sending it 1000's of apps is very likely to make it crash or lead to unexpected errors.
+ * If an non-instrumented app arrives to the server with the same hash as one which already been instrumented but with different sources, sinks and/or taintWrapper, it won't get instrumented, we just match the hash.
+
+
+
+
+

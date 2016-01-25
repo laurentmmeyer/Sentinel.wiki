@@ -25,7 +25,7 @@ The idea of DroidForce is pretty radical, it is basically: **"well, Blackberry t
 
 A good consequence of this is that DroidForce doesn't require the root privileges to work properly; it runs on a standard stock Android device.
 
-### But how to secure the apps?
+### But how can the apps be secured?
 
 Every app use some methods to receive data from the system. We name these methods `Sources`, and except from the native ones (see the Limitations part), we can track and detected when they're called.
 An app also uses some methods to send data to some external services (typically SMS or Server). We name these methods `Sinks` and except from the native ones, we know the name of them and can detect where they're called in the app.

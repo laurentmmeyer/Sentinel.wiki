@@ -13,7 +13,7 @@ The concept behind this implementation is fairly simple, the flow of data on And
  * You need to accept all permissions to install an app.
  * You cannot see how often a permission is used.
  * You cannot see whom your data is sent to.
- * There can be leaks via the intent system of Android (which is one of the typical design pattern of Android); more about it on Limitations.
+ * There can be leaks via the intent system of Android (which is one of the typical design patterns of Android); more about it on Limitations.
  * Android 6 is different in these points, we won't talk about it.
 
 

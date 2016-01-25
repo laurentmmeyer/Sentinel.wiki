@@ -27,14 +27,14 @@ A good consequence of this is that DroidForce doesn't require the root privilege
 
 ### But how can the apps be secured?
 
-Every app use some methods to receive data from the system. We name these methods `Sources`, and except from the native ones (see the Limitations part), we can track and detected when they're called.
-An app also uses some methods to send data to some external services (typically SMS or Server). We name these methods `Sinks` and except from the native ones, we know the name of them and can detect where they're called in the app.
+Every app uses methods to receive data from the system. We name these methods `Sources`, and excluding the native ones (see the Limitations part), we can track and detected when they're called.
+An app also uses some methods to send data to some external services (typically SMS or Server). We name these methods `Sinks` and excluding the native ones, we know the name of them and can detect where they're called in the app.
 
 **So what about analysing the apps by passing them in a script which will mark where these sources and sinks are?**
 
 That's what the InstrumentationPEP project was designed for! It basically takes a few arguments (like which sources and sinks) and injects a boolean check every time one of the source/sink method is called.
 
-### What? A boolean check? WTF?
+### What? A boolean check?
 
 Yes, to be able to see which app is leaking your data and send viruses to its creator is already a really good thing, but **what about avoiding these data to be sent in the first place?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will then return a boolean based on a user-defined policy.
 
@@ -76,7 +76,7 @@ But do not worry, there is some templates and we hope to have more soon!
 
 ## DroidForce Limitations before our project
 
-Our Practical Course master made us aware of some limitations of DroidForce that we would somehow need to tackle:
+Our Practical Course supervisor made us aware of some limitations of DroidForce that we would somehow need to tackle:
  * User Experience is really bad (we need to download the app, instrument it, move it to the device and then install it, all that from a powerful enough computer).
  * The policies cannot be created/modified on the device.
  * Instrument all the apps of the system is a pain and without doing that, we cannot guarantee that the system is proof because of these possible scenarios: **PONTUS SCHEME**
@@ -91,15 +91,15 @@ We tried to tackle some of the issues of DroidForce with a main focus on the use
 
 ## Which problems are we solving?
 
-Enrico Lovat, our referent, gave us some leads to improve the quality of `DroidForce` and from among these ideas we chose to do the following:
+Enrico Lovat, our supervisor, gave us some leads to improve the quality of `DroidForce` and from among these ideas we chose to do the following:
 
 Our initial objective of the project was: "**We want to create a big central app which could:**"
  * Act as a « Instrumented App Store »
  * Send existing apks to server for instrumentation.
- * Maintain a record of which app are instrumented.
+ * Maintain a record of which apps are instrumented.
  * Allow the user to write policies and to send these to the server which will return an instrumented app based on these.
 
-We called this "big central app" `Sentinel` (idea of Sebastian(@mlin2)).
+We called this "big central app" `Sentinel`.
 
 The advantages of this approach were the following:
 * Doesn’t need to change PEP (Instrumentation code) at all.
@@ -108,7 +108,7 @@ The advantages of this approach were the following:
 * We will get closer to a B2C product quality.
 
 ### Out of scope
-Another idea of Enrico was to modify the OS directly and trace every app from there, we didn't tackle this problem for few (good) reasons:
+Another idea that Enrico told us about was to modify the OS directly and trace every app from there. We didn't tackle this problem for a few (good) reasons:
  * None of us has deep knowledge in C++
  * None of us knows the native code of Android
  * It would require more than the timeframe allowed (3 month) to compensate this lack of competence.
@@ -126,19 +126,19 @@ A good overview of the basic structure is illustrated with this scheme:
 #App Sentinel
 
 ## Requirements
-The app is running from 4.0 to 4.4. We could probably have included 6.0 but because we had a critical lack of capacity we didn't test enough and this platform and decided to keep it safe and to focus and the platforms we were really knowing. *LOLIPOP* will not wot work and the problem is the DroidForce lib (not us!).
+The app is running from Android versions 4.0 to 4.4. We could probably have included 6.0 but because we had a critical lack of capacity we didn't test enough on this platform and decided to keep it safe and to focus on the platforms we were really knowing. *LOLIPOP* will not wot work and the problem is the DroidForce lib (not us!).
 
 ## Philosophy of development
 
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
-So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refractor the code properly.
+So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refactor the code properly.
 
 ## Code quality and tests
 
-However, along the project we really tried to increase the code quality of the project and we introduce some unit tests and some component testing and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
+However, along the project we really tried to increase the code quality of the project and we introduced some unit tests and some component testing and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
 
-To run the tests, use a **emulator** which respect the requirements of the app (some permission issues could happen on some real devices) and use the `./gradlew connectedCheck` you can access to the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that minimum viable feature are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
+To run the tests, use an **emulator** which respects the requirements of the app (some permission issues could happen on some real devices) and use the `./gradlew connectedCheck`. You can access the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that the minimum viable features are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
 
 ## Policy Editor
 This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
@@ -170,7 +170,7 @@ There is not that much good, open source, complete XML Editor on Android but we 
 
 #### Open Source, here we come!
 
-As you will see if you click on the link, the project is an IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what why [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
+As you will see if you click on the link, the project is developed using IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what why [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
 So we respected in some way the rule: we got something from the community and we give some improvements back! :smile: 
 
 Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support and his advices in order to get the app working.
@@ -352,8 +352,53 @@ To generate the code from that he uses [this library](https://github.com/mulesof
  * If we change the RAML, the endpoints are getting changed as well without needing to change the implementation.
  * It is running Maven
  * It's just clean software engineering.
- * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there: ** DO SERVER STEPS **
- * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project. **EXAMPLE OF CONFIG FILE**
+ * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there:
+
+```
+git clone https://github.com/mlin2/InstrumentationServer.git
+
+cd InstrumentationServer
+
+Create a config.ini
+
+This will download all the maven dependencies and execute the tests.
+mvn test
+
+This will generate all the model classes and endpoint interfaces defined in InstrumentationServer/raml/iaas.raml
+mvn raml:generate
+
+This command will run the server with the configuration specified in the config file.
+mvn exec:java
+
+```
+
+ * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
+
+```
+# The URL the server will run on
+[URL]
+ServerUrl: http://your.domain.org
+
+# The port the server will run on
+[Port]
+ServerPort: 8080
+# The port the server can be accessed at from the sentinel app. If no value is set, the server assumes ServerPort to be the #port that is accessable by the sentinel app.
+ForwardedPort: 443
+
+[Android Jar]
+# Path to android Jar
+androidJarPath: your/path/android-sdk-linux/platforms/android-19/android.jar
+
+[Keystore]
+keyStorePath: your/path/Keystores/instrumentationKeystore
+alias: instrumentationKeystore
+storePass: your_password
+
+[Android]
+# Android Platform Path
+PlatformsPath: yourpath/android-sdk-linux/platforms/
+```
+
 
 ### What could have been better:
  * The RAML-To-Java code could have been better because the handling of multipart is a bit cranky and forced us to make hack fixes.

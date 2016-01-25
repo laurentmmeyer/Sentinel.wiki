@@ -124,12 +124,14 @@ The basic structure can be pretty good described with this scheme:
 #App
 
 ## Philosophy of development
+
+**SPEAK ABOUT CODE STANDARD AND UNIT TESTS**
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit diffs, you should see that they're pretty big and that the project has been rebuilt many times. It's in part due to the fact that the team has been constantly reducing, we were 6 at the beginning, we did the whole work with 3 people!
 
-So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the end was to connect the app with the server and document/refractor the code properly.
+So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refractor the code properly.
 
 ## Policy Editor
-This topic was supposed to be the easiest of the whole app but it was from very far the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
+This topic was supposed to be the easiest of the whole app but it was, from very far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
 
 ### What went wrong?
 At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined in the XSD (**XSD language link here**).
@@ -137,7 +139,7 @@ At first, Laurent was having a really bad approach: he took the examples and wro
 Of course, after a talk with Enrico, it was pretty clear that the idea was extremely bad and that everything needed to be rewritten from scratch to fit the constraints of the XSD definition.
 
 #### XSD Epic Story
-It took one day (13 hours precisely) to have the parsing of the XSD perfectly working and bound to the existing UI (which was before bound to the incomplete parser) because there is really no good documentation of how to parse XSD on Android over the Internet. 
+It took one day (13 hours precisely) to have the parsing of the XSD perfectly working and bound to the existing UI (which was before bound to the incomplete parser) because there is really no good documentation of how to parse XSD on Android on the Internet (and Laurent is not the kind of guy who will loose hours in exploring source code). 
 
 We could have used [JAXB](https://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding) (whose [best tutorial](http://www.jmdoudoux.fr/java/dej/chap-jaxb.htm) is in french) but we'd have some trouble which are really well explained [here](http://stackoverflow.com/a/5461155/2545832) so we moved to much cleaner solution called [Jibx](http://jibx.sourceforge.net/) which is [pretty good documented](http://blog.tourgeek.com/2011/12/xml-data-binding-for-java-on-android.html).
 
@@ -148,5 +150,21 @@ The reason why `Jibx`is better are:
 
 A limitation of Jibx: it fails to retain important information like TimeZone in XML date elements (but we do not care in our case).
 
+Actually this wasn't needed at all because the existing `app-PDPj-lib` is also doing a parsing with a repackaged version of JAXB (so we could have use it), the only problem for the team was we weren't sure if we will be kicking this `appPDPj-lib` from the project because none of us is very keen on its coding style. 
 
+So we got at a middle state with that kind of screenshot **SCREENSHOT OF POLICY EDITOR**
 
+And then we met Enrico (18/01/2016) and there, it was pretty clear that for some limitations of the OSL (the internal language of DroidForce), Laurent won't be able to meet the highest expectations of Enrico for this feature and the whole team decided to drop the feature to something as good (or even better) for the end user which would require much less work: a XML Editor. 
+
+There is not that much good, open source, complete XML Editor on Android but we used the one which was the most downloaded on the Play Store: [Axel](https://play.google.com/store/apps/details?id=fr.xgouchet.xmleditor) whose original source is [there](https://github.com/xgouchet/Axel).
+
+#### Open Source, here we come!
+
+As you will see if you click on the link, the project is an IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what why [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
+So we respected in some way the rule: we got something from the community and we give some improvements back! :smile: 
+
+Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support and his advices in order to get the app working.
+
+#### How we ended up?
+
+So, we decided to focus on the next features and to get something okay for the user so we included the app of @xgouchet in the project and this is automatically installed when `gradlew install` is run. The user have to choose a policy to edit and he is sent to the Axel XML Editor (btw, we made a [bugfix](https://github.com/lolobosse/DroidForce/commit/3349617628071a4d30971f389fb45909b07d585c#diff-8d44de9faf33925b3fa54c07f38d06e5R617) for 5.0 devices).

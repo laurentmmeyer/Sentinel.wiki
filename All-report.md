@@ -402,6 +402,7 @@ PlatformsPath: yourpath/android-sdk-linux/platforms/
 
 ### What could have been better:
  * The RAML-To-Java code could have been better because the handling of multipart is a bit cranky and forced us to make hack fixes.
+ * A java web framework that offers a more highlevel means of development would probably have been a better choice for development of an instrumentation server alone. A combination of Swagger http://swagger.io/ and generated Spring MVC Code https://projects.spring.io/spring-framework/ is an interesting choice, for example and would have probably provided a higher ease and speed of development.
 
 ### How did we manage the instrumentation itself?
 

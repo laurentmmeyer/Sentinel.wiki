@@ -349,8 +349,8 @@ schemas:
 To generate the code from that he uses [this library](https://github.com/mulesoft/raml-for-jax-rs) and it had some important issues concerning the `Multipart` that were already reported [here](https://github.com/mulesoft/raml-for-jax-rs/issues/105)
 
 ### Why is that cool?
- * If we change the RAML, the endpoints are getting changed as well without needing to change the implementation.
- * It is running Maven
+ * If we change the RAML, the endpoints and model classes can be generated again. Therefore much less implementation is required for changing the REST API.
+ * It integrates well with Maven
  * It's just clean software engineering.
  * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there:
 

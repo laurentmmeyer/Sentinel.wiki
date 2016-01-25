@@ -123,6 +123,9 @@ The basic structure can be pretty good described with this scheme:
 
 #App
 
+## Requirements
+**SPEAK ABOUT REQUIREMENTS**
+
 ## Philosophy of development
 
 **SPEAK ABOUT CODE STANDARD AND UNIT TESTS**
@@ -168,3 +171,148 @@ Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support
 #### How we ended up?
 
 So, we decided to focus on the next features and to get something okay for the user so we included the app of @xgouchet in the project and this is automatically installed when `gradlew install` is run. The user have to choose a policy to edit and he is sent to the Axel XML Editor (btw, we made a [bugfix](https://github.com/lolobosse/DroidForce/commit/3349617628071a4d30971f389fb45909b07d585c#diff-8d44de9faf33925b3fa54c07f38d06e5R617) for 5.0 devices).
+
+## Instrumentation Server
+
+That's also an interesting part because we were two teams at the beginning working on the same project: having a server which will be able to run the instrumentation of an app. The approach were very different: Laurent wanted to use some quick and dirty [Flask](http://flask.pocoo.org/) Python script with [Websocket](https://flask-socketio.readthedocs.org/en/latest/) to display the logs. It was actually working very well but we would have issues with the websocket on the mobile (it is doable but it would have required some extra time).
+
+If you're curious about multithreading in Python and Websocket, checkout the repo [here](https://github.com/lolobosse/InstrumentationServer).
+
+The approach of Sebastian was very different and much more academic, he used a RAML file do define his interface (his endpoints) and generates some stub from that, here is the current RAML file for instance:
+
+```raml
+#%RAML 1.0
+title: IaaS
+# description: Instrumentation As A Service
+version: v1
+protocols: [http, https]
+baseUri: http://sentinel.org/{version}
+schemas:
+  - error: !include schemas/error-schema.json
+  - apk: !include schemas/apk-schema.json
+  - apks: !include schemas/apks-schema.json
+  - hash: !include schemas/hash-schema.json
+  - metadata: !include schemas/metadata-schema.json
+  - metadataList: !include schemas/metadataList-schema.json
+/instrument:
+  post:
+    description: |
+      Instrument an apk file based on the configuration files attached
+      to the request
+    body:
+      multipart/form-data:
+        formParameters:
+          sourceFile:
+            description: Source file containing the android's source methods
+            displayName: Source File
+            type: file
+            required: true
+            example: !include examples/sources.txt
+          sinkFile:
+            description: Sink file containing the android's sink methods
+            displayName: Sink File
+            type: file
+            required: true
+            example: !include examples/sinks.txt
+          easyTaintWrapperSource:
+            description: |
+              Taint wrapper file containing the android's package names that
+              should be considered during the instrumentation phase
+            displayName: Easy Taint Wrapper File
+            type: file
+            required: true
+            example: !include examples/taintWrapperSource.txt
+          apkFile:
+            description: APK file that should be instrumented
+            displayName: APK File
+            type: file
+            required: true
+          logo:
+            description: The logo of the app
+            displayName: Logo
+            type: file
+            required: false
+          appName:
+            description: The name of the app
+            displayName: App Name
+            type: string
+            required: false
+          packagename:
+            description: The packagename of the app
+            displayName: Package Name
+            type: string
+            required: false
+    responses:
+      202:
+        body:
+          application/json:
+            schema: apk
+            example: !include examples/instrumentPost-response.json
+      400:
+        body:
+          application/json:
+            schema: error
+            example: !include examples/error-response.json
+  /all:
+    description: |
+      Instrument apk based on the configuration files contained in the request.
+    get:
+      description: Retrieve a list of instrumented apk files
+      responses:
+        200:
+          body:
+            application/json:
+              schema: apks
+              example: !include examples/instrumentGet-response.json
+  /{apkHash}:
+    get:
+      description: |
+        Retrieve the location of the instrumented apk file based its hash sum value.
+        The hash value is calculated from the non-instrumented apk with sha512.
+      responses:
+        200:
+          body:
+            multipart/form-data:
+                    formParameters:
+                        apkFile:
+                            description: The instrumented APK file
+                            displayName: APK File
+                            type: file
+                            required: true
+        404:
+          body:
+            application/json:
+              schema: error
+              example: !include examples/error-response.json
+/metadata:
+  /all:
+    description: |
+      Get a list of all the metadata saved on the server.
+    get:
+      description: Retrieve a list of all the metadata of all instrumented apps
+      responses:
+        200:
+          body:
+            application/json:
+              schema: metadataList
+
+  /logo/{apkHash}:
+      get:
+        description: |
+          Retrieve the logo of the APK corresponding to the hash.
+        responses:
+          200:
+            body:
+              multipart/form-data:
+                      formParameters:
+                          logoFile:
+                              description: The logo for the APK
+                              displayName: Logo File
+                              type: file
+                              required: true
+          404:
+            body:
+              application/json:
+                schema: error
+                example: !include examples/error-response.json
+```

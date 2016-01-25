@@ -95,9 +95,9 @@ Enrico Lovat, our referent, gave us some leads to improve the quality of `DroidF
 
 Our initial objective of the project was: "**We want to create a big central app which could:**"
  * Act as a « Instrumented App Store »
- * Send the existing apks to server for instrumentation.
- * Maintain the record of which app are instrumented.
- * Allow the user to write policies and to send these to the server which will return the instrumented app based on these.
+ * Send existing apks to server for instrumentation.
+ * Maintain a record of which app are instrumented.
+ * Allow the user to write policies and to send these to the server which will return an instrumented app based on these.
 
 We called this "big central app" `Sentinel` (idea of Sebastian(@mlin2)).
 
@@ -111,15 +111,15 @@ The advantages of this approach were the following:
 Another idea of Enrico was to modify the OS directly and trace every app from there, we didn't tackle this problem for few (good) reasons:
  * None of us has deep knowledge in C++
  * None of us knows the native code of Android
- * It would have require more than the timeframe (3 month) to compensate this lack of competence.
- * We'd have lost the characteristics of Droid Force: *No root*!
+ * It would require more than the timeframe allowed (3 month) to compensate this lack of competence.
+ * We would have lost the characteristics of Droid Force: *No root*!
  * None of us found it particularly exciting ;)
 
 ## Concretely, what are we going to code?
 
 We'll mostly focus on 2 parts: an Android app (Laurent and Pontus) which will be responsible for creating/modifying/deploy policies and send/download/install apps and a server (Sebastian) which will hash/store/instrument/return the apps.
 
-The basic structure can be pretty good described with this scheme:
+A good overview of the basic structure is illustrated with this scheme:
 
 ![Server workflow](http://i.imgur.com/GcKDHZ3.png)
 
@@ -131,12 +131,12 @@ The basic structure can be pretty good described with this scheme:
 ## Philosophy of development
 
 **SPEAK ABOUT CODE STANDARD AND UNIT TESTS**
-The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit diffs, you should see that they're pretty big and that the project has been rebuilt many times. It's in part due to the fact that the team has been constantly reducing, we were 6 at the beginning, we did the whole work with 3 people!
+The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
 So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refractor the code properly.
 
 ## Policy Editor
-This topic was supposed to be the easiest of the whole app but it was, from very far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
+This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
 
 ### What went wrong?
 At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined in the XSD (**XSD language link here**).
@@ -146,9 +146,9 @@ Of course, after a talk with Enrico, it was pretty clear that the idea was extre
 #### XSD Epic Story
 It took one day (13 hours precisely) to have the parsing of the XSD perfectly working and bound to the existing UI (which was before bound to the incomplete parser) because there is really no good documentation of how to parse XSD on Android on the Internet (and Laurent is not the kind of guy who will loose hours in exploring source code). 
 
-We could have used [JAXB](https://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding) (whose [best tutorial](http://www.jmdoudoux.fr/java/dej/chap-jaxb.htm) is in french) but we'd have some trouble which are really well explained [here](http://stackoverflow.com/a/5461155/2545832) so we moved to much cleaner solution called [Jibx](http://jibx.sourceforge.net/) which is [pretty good documented](http://blog.tourgeek.com/2011/12/xml-data-binding-for-java-on-android.html).
+We could have used [JAXB](https://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding) (whose [best tutorial](http://www.jmdoudoux.fr/java/dej/chap-jaxb.htm) was in french) but we'd have some troubles which are really well explained [here](http://stackoverflow.com/a/5461155/2545832) so we moved to much cleaner solution called [Jibx](http://jibx.sourceforge.net/) which is [pretty well documented](http://blog.tourgeek.com/2011/12/xml-data-binding-for-java-on-android.html).
 
-The reason why `Jibx`is better are:
+The reasons why `Jibx`is better are:
  * It has been or, at least was, the fastest XML data binding framework for Java.
  * 133 KB jar against 9MB for JAXB
  * It is not hacky to run on Android, you do not need to do [that](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/)
@@ -332,3 +332,41 @@ To generate the code from that he uses [this library](https://github.com/mulesof
  * The RAML-To-Java code could have been better because the handling of multipart is a bit cranky and forced us to make hack fixes.
 
 ### How did we manage the instrumentation itself?
+
+The [`Instrumentation-PEP`](https://github.com/lolobosse/DroidForce/tree/master/Instrumentation-PEP) project is our code base and we almost didn't change it, we made it bit a less verbose and solved some paths bugs to be able to package it in a (heavy) [runnable jar](https://github.com/mlin2/InstrumentationServer/blob/master/bit.jar) but we didn't change any logic of it.
+
+We had an issue running it because of the fact that Java doesn't have a proper implementation of the [`chdir`](http://perldoc.perl.org/functions/chdir.html) (in Perl) or [`os.chdir()`](http://www.tutorialspoint.com/python/os_chdir.htm) (in Python) (see [there](http://stackoverflow.com/a/840229/2545832)). So we decided not to lose time trying to find a solution and moved to an old-plain bash script! (of course, Laurent's idea, who came up with a bash in 2016?).
+
+Here is the 1970's style bash who saved our server:
+```sh
+#!/bin/bash
+
+# This bash script runs the instrumentation because we could not get a call to the DroidForce project
+# to run the instrumentation correctly.
+# This bash script works because it runs the instrumentation in a process.
+
+clear
+
+echo The instrumentation service starts now
+
+echo Be ready $USER !
+
+cd InstrumentationPEP
+
+pwd
+
+ls
+
+echo java -jar ../bit.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
+java -jar ../bit.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
+
+
+echo The APK gets now signed
+# Sign the APK
+jarsigner -verbose -keystore $8 -storepass ${10} -signedjar ${11} $7 $9
+
+echo Previous signatures are now removed from the APK
+#TODO is this needed?
+#Delete previous signatures
+zipalign -v 4 ${11} ${12}
+```

@@ -117,23 +117,28 @@ Another idea of Enrico was to modify the OS directly and trace every app from th
 
 ## Concretely, what are we going to code?
 
-We'll mostly focus on 2 parts: an Android app (Laurent and Pontus) which will be responsible for creating/modifying/deploy policies and send/download/install apps and a server (Sebastian) which will hash/store/instrument/return the apps.
+We'll mostly focus on 2 parts: an Android app, called Sentinel (Laurent and Pontus) which will be responsible for creating/modifying/deploy policies and send/download/install apps and a server (Sebastian) which will hash/store/instrument/return the apps.
 
 A good overview of the basic structure is illustrated with this scheme:
 
 ![Server workflow](http://i.imgur.com/GcKDHZ3.png)
 
-#App
+#App Sentinel
 
 ## Requirements
-**SPEAK ABOUT REQUIREMENTS**
+The app is running from 4.0 to 4.4. We could probably have included 6.0 but because we had a critical lack of capacity we didn't test enough and this platform and decided to keep it safe and to focus and the platforms we were really knowing. *LOLIPOP* will not wot work and the problem is the DroidForce lib (not us!).
 
 ## Philosophy of development
 
-**SPEAK ABOUT CODE STANDARD AND UNIT TESTS**
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
 So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refractor the code properly.
+
+## Code quality and tests
+
+However, along the project we really tried to increase the code quality of the project and we introduce some unit tests and some component testing and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
+
+To run the tests, use a **emulator** which respect the requirements of the app (some permission issues could happen on some real devices) and use the `./gradlew connectedCheck` you can access to the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that minimum viable feature are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
 
 ## Policy Editor
 This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
@@ -174,7 +179,29 @@ Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support
 
 So, we decided to focus on the next features and to get something okay for the user so we included the app of @xgouchet in the project and this is automatically installed when `gradlew install` is run. The user have to choose a policy to edit and he is sent to the Axel XML Editor (btw, we made a [bugfix](https://github.com/lolobosse/DroidForce/commit/3349617628071a4d30971f389fb45909b07d585c#diff-8d44de9faf33925b3fa54c07f38d06e5R617) for 5.0 devices).
 
-## Instrumentation Server
+## File Explorer
+
+### Why did we create our own file explorer?
+
+For fun and for having a better design! (ok you may find that your file explorer is better than the one we did but the fun is still there!).
+
+Pontus wanted created these classes from A to Z only with a small code review at the end and they work perfectly and are almost fully tested (some error branches are missing though). We use them all over the app so that's why we decided to have our own: it is smoother and faster than having external intents.
+
+### Limitations of the file explorer:
+ * Some design errors like: [this funny one](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/java/de/tum/in/i22/sentinel/android/app/file_explorer/MenuObj.java#L50)
+
+## Play Store View 
+Not that much to say about that part because it is a `GridView` and a another `Activity` which just displays and gives the user the possibility to install some of the server's instrumented apps. See the server part for more details.
+
+## Networking Stack
+We mixed two libraries to do the networking calls because we didn't want to spend any time modding networking libraries. We use [Volley](https://android.googlesource.com/platform/frameworks/volley) for its speed (and the fact that Laurent works with it since 2 years) and its [JSONObjectRequest](http://developer.android.com/training/volley/request.html#request-json) which is in our case very useful (to retrieve the Play Store items). On the other hand, we use [AsyncHttp](https://github.com/koush/AndroidAsync) which is a funny and useful lib which does everything that Volley is not designed to do: large file upload, large file download, opening webserver... 
+
+## Getting the APK on the device
+Getting the APK on the device is something relatively easy because the Android Package Manager delivers the informations we need. However, we do not have any possibility to get the path from that tool. To do so we need to call the internal package manager and our solution is an asynchronous implementation of [this SO Solution](http://stackoverflow.com/a/11013175/2545832).
+
+We'll try to put this part in a library to "help" the community (Objective: be published on Android Arsenal).
+
+# Instrumentation Server
 
 That's also an interesting part because we were two teams at the beginning working on the same project: having a server which will be able to run the instrumentation of an app. The approach were very different: Laurent wanted to use some quick and dirty [Flask](http://flask.pocoo.org/) Python script with [Websocket](https://flask-socketio.readthedocs.org/en/latest/) to display the logs. It was actually working very well but we would have issues with the websocket on the mobile (it is doable but it would have required some extra time).
 
@@ -394,8 +421,3 @@ Therefore, we tried to instrument few apps from the [FDroid Repository](https://
 ### Limitations of the server
  * It has an limited amount of RAM like every machine, so we suppose that sending it 1000's of apps is very likely to make it crash or lead to unexpected errors.
  * If an non-instrumented app arrives to the server with the same hash as one which already been instrumented but with different sources, sinks and/or taintWrapper, it won't get instrumented, we just match the hash.
-
-
-
-
-

@@ -35,3 +35,58 @@ That's what the InstrumentationPEP project was designed for! It basically takes 
 ### What? A boolean check? WTF?
 
 Yes, it is already good to see, which app is leaking your data and to send viruses to its creator but **what about avoiding these data to be sent?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will return a boolean based on user-defined policy (we could have extend the type of the return to some fancy `Dialogs` or even `Canvas` but diving in DroidForce Instrumentation code is not very easy to do nor particularly funny!)
+
+### Wait, wait policies that I need to define? Decision Point? What are you talking about?
+
+Yep, it's research, it won't be as easy to use as Facebook (but if you land on this page, you're definitely lost or you already a rough idea of the topic). In order that the Decision Point (which run in the Sentinel app, but see our Project Part) takes the good decision, the user needs to define some policies which would be in English **"I do not want to send SMS to 12345 because it costs me money."** (the good part with computers is that you do not need to explain why). 
+
+It would look like this in a policy for DroidForce:
+
+```xml
+<?xml version='1.0' standalone='yes'?>
+<policy     
+    xmlns="http://www22.in.tum.de/enforcementLanguage"
+    xmlns:tns="http://www22.in.tum.de/enforcementLanguage" 
+    xmlns:a="http://www22.in.tum.de/action"
+    xmlns:e="http://www22.in.tum.de/event" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    
+    name="policyForWiki">
+
+    <preventiveMechanism name="nope" >
+        <description>I do not want to send any money to 12345</description>
+        <timestep amount="3" unit="SECONDS" />
+        <trigger action="sendTextMessage" tryEvent="true" >
+            <paramMatch name="destination" value="12345" />
+        </trigger>
+        <condition>
+          <true/>
+        </condition>
+        <authorizationAction name="default" >
+            <inhibit />
+        </authorizationAction>
+    </preventiveMechanism>
+</policy>
+
+```
+
+But do not worry, there is some templates and we hope to have more soon!
+
+## DroidForce Limitations before our project
+
+Our Practical Course master made us aware of some limitations of DroidForce that we would somehow need to tackle:
+ * User Experience is really bad (we need to download the app, instrument it, move it to the device and then install it).
+ * The policies cannot be created/modified on the device.
+ * Instrument all the apps of the system is a pain and without doing that, we cannot guarantee that the system is proof because of this possible scenario: **PONTUS SCHEME**
+ * The native calls are not instrumented at all, so basically instrumenting apps like Facebook which do a massive usage of native methods (use of the [NDK](http://developer.android.com/tools/sdk/ndk/index.html)) doesn't work.
+ * The policy language is not very intuitive (but we broke our teeth on this problem)
+
+# Our Project
+So we are 3 students for this project: one French (Laurent Meyer, Android Guru), one Swedish (Pontus Andersson, UI/UX Guru) and one German (Sebastian Weitzel, Jersey-DB-RAML-License Guru).
+
+We tried to tackle few issues of DroidForce with a main focus on the user experience which definitely needed to be improved.
+
+## Which problems are we solving?
+
+Enrico Lovat, our referent, gave us some leads to improve the quality of `DroidForce` and from these many ideas we chose the following ones:
+

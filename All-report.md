@@ -178,7 +178,7 @@ That's also an interesting part because we were two teams at the beginning worki
 
 If you're curious about multithreading in Python and Websocket, checkout the repo [here](https://github.com/lolobosse/InstrumentationServer).
 
-The approach of Sebastian was very different and much more academic, he used a RAML file do define his interface (his endpoints) and generates some stub from that, here is the current RAML file for instance:
+The approach of Sebastian was very different and much more academic, he used a [RAML](http://raml.org/) file do define his interface (his endpoints) and generates some stub from that, here is the current RAML file for instance:
 
 ```raml
 #%RAML 1.0
@@ -316,3 +316,17 @@ schemas:
                 schema: error
                 example: !include examples/error-response.json
 ```
+
+To generate the code from that he uses [this library](https://github.com/mulesoft/raml-for-jax-rs) and it had some important issues concerning the `Multipart` that were already reported [here](https://github.com/mulesoft/raml-for-jax-rs/issues/105)
+
+### Why is that cool?
+ * If we change the RAML, the endpoints are getting changed as well without needing to change the implementation.
+ * It is running Maven
+ * It's just clean software engineering.
+ * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there: ** DO SERVER STEPS **
+ * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project. **EXAMPLE OF CONFIG FILE**
+
+### What could have been better:
+ * The RAML-To-Java code could have been better because the handling of multipart is a bit cranky and forced us to make hack fixes.
+
+### How did we manage the instrumentation itself?

@@ -5,6 +5,17 @@ Following is the technical report about the project. It may be a bit too much in
 
 ## DroidForce Introduction
 
+### A peak into security
+
+Individuals, organizations, and large form companies all share an interest in protecting different forms of information. Intellectual properties, trade secrets, sensitive information, personal data, are all potential targets for hackers and organizations which could be used for money extortion, blackmail, or other destructive purposes. 
+The unwanted or unintended leakage of information to third-parties like this is therefore an issue, and the importance of proper security should supposedly be of great interest. However, a recent report from McAfee shows that the number of cyber attacks is increasing, showing in the potential profit made from this kind of business. Furthermore, the report admits in the unexpected transformation of cybercrime into a full industrial business, suggesting that the awareness of security and solutions for countermeasures should be taken seriously.
+
+Smartphones are in today's society more or less considered to be a mobile personal inventory that can be accessed by the user at any given time. These devices have a built-in nature to always be connected to different networks and services (e.g. Mobile-data, LTE, GPS) due to consumer expectations and marketing standards. The mobile applications that uses these functions is available for download on the Google Play store (android), or iTunes (iOS), and the number of them is increasing continuously. As a result, the time and resource required to properly scrutinize every single one of them is close to impossible. Put these facts together and it is pretty easy to imagine that sensitive data is leaping a high risk of escaping out of a users control.
+
+Pre-installed applications that comes with a brand new device usually does not cover all of the usage a unit goes through during its lifetime. Consumers who are seeking new interesting features for their devices can with a few touches download and install any published application available to them. The only thing acting as intervention is the acceptance of user-permissions and the consumers trust of the applications intentions. As the vast majority of users cannot judge the trustworthiness of the code that is contained within the application, ill-intentioned software will slip by unnoticed. Furthermore, users currently does not have that much power regarding the installation process in terms of control. For example, an application may request the permission to the user's contact information and internet access, seemingly not in need of one or the other but insisting that it will not function properly without both. In the end the user grants both permissions due to these limitations and runs the risk of malicious software accessing personal data.
+
+I an attempt to reduce the number of malicous applicationon the market, Google introduced Bouncer [WIP]
+
 ### A bit of story
 
 DroidForce is a product of the collaboration between researchers from [TUM](http://www.tum.de) and [TU Darmstadt](http://www.tu-darmstadt.de/). A paper has been written about it and is available [here](https://www.dropbox.com/sh/vh3u8exf68qwpg6/AADmCchjZn6I27Z0qR9sPycEa/DROIDFORCE%20Enforcing%20Complex%2C%20Data-Centric%2C%20System-Wide%20Policies%20in%20Android.pdf?dl=0).

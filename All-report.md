@@ -352,6 +352,8 @@ The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ w
 
 Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Grizzly is an non-blocking input output operations https://en.wikipedia.org/wiki/Non-blocking_I/O_%28Java%29framework and will therefore scale well with many requests for instrumentation from many people.
 
+The databased used for the project is SQLite as it is simple, looked like a good fit for the initial requirements of storing a small table with APK binary data and hashes, can store terabytes of data https://www.sqlite.org/whentouse.html and seems to still offer good performance. Furthermore, it doesn't need to be configured. It turned out that many single insert statements that are currently used to insert the metadata from the F-Droid repository are slow and can take a few minutes. This can probably be improved by using a single big statement to insert the data or using a client/server database management system.
+
 ### Why is that cool?
  * If we change the RAML, the endpoints and model classes can be generated again. Therefore much less implementation is required for changing the REST API.
  * It integrates well with Maven

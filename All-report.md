@@ -207,7 +207,7 @@ That's also an interesting part because we were two teams at the beginning worki
 
 If you're curious about multithreading in Python and Websocket, checkout the repo [here](https://github.com/lolobosse/InstrumentationServer).
 
-The approach of Sebastian was very different and much more academic, he used a [RAML](http://raml.org/) file do define his interface (his endpoints) and generates some stub from that, here is the current RAML file for instance:
+The approach of Sebastian was very different and much more academic, he used a [RAML](http://raml.org/) file to define his interface (his endpoints) and generate code from that, here is the current RAML file for instance:
 
 ```raml
 #%RAML 1.0
@@ -347,6 +347,10 @@ schemas:
 ```
 
 To generate the code from that he uses [this library](https://github.com/mulesoft/raml-for-jax-rs) and it had some important issues concerning the `Multipart` that were already reported [here](https://github.com/mulesoft/raml-for-jax-rs/issues/105)
+
+The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ was chosen as an implementation of JAX-RS. Because an JAX-RS implementation is used as a framework for the backend of our instrumentation service, the instrumentation server can be integrated with other JAX-RS implementations or as a servlet with some modification. This allows the project to grow a lot and be easily extensible.
+
+Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Grizzly is an non-blocking input output operations https://en.wikipedia.org/wiki/Non-blocking_I/O_%28Java%29framework and will therefore scale well with many requests for instrumentation from many people.
 
 ### Why is that cool?
  * If we change the RAML, the endpoints and model classes can be generated again. Therefore much less implementation is required for changing the REST API.

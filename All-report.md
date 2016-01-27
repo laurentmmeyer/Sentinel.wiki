@@ -32,7 +32,7 @@ So you may agree on all these points and ask yourself, **how can an almost unkno
 
 ### What does DroidForce do?
 
-The idea of DroidForce is pretty radical, it is basically: **"well, Blackberry tried to secure the OS, they had some trouble... What about securing all apps?"** 
+The idea of DroidForce is pretty radical, it is basically: **"Well, Blackberry tried to secure the OS, they had some trouble... What about securing all apps?"** 
 
 A good consequence of this is that DroidForce doesn't require the root privileges to work properly; it runs on a standard stock Android device.
 
@@ -137,17 +137,17 @@ A good overview of the basic structure is illustrated with this scheme:
 #App Sentinel
 
 ## Requirements
-The app is running from Android versions 4.0 to 4.4. We could probably have included 6.0 but because we had a critical lack of capacity we didn't test enough on this platform and decided to keep it safe and to focus on the platforms we were really knowing. *LOLIPOP* will not wot work and the problem is the DroidForce lib (not us!).
+The app is running from Android versions 4.0 to 4.4. We could probably have included 6.0 but because we had a critical lack of capacity we didn't test enough on this platform and decided to keep it safe and to focus on the platforms we were really knowing. *LOLLIPOP* will not wot work and the problem is the DroidForce lib (not us!).
 
 ## Philosophy of development
 
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
-So, basically, the first commits were setting the libs/model classes and then we built the UI on it and the last ones were there to connect the app with the server and document/refactor the code properly.
+So, basically, the first commits were setting the libs/model classes which we used to structured the app and build the UI with, and the we worked on connecting the app with the server and documenting/refractoring the code properly.
 
 ## Code quality and tests
 
-However, along the project we really tried to increase the code quality of the project and we introduced some unit tests and some component testing and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
+However, along the project we really tried to increase the code quality of the project and we introduced some unit tests, some component testing, and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
 
 To run the tests, use an **emulator** which respects the requirements of the app (some permission issues could happen on some real devices) and use the `./gradlew connectedCheck`. You can access the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that the minimum viable features are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
 
@@ -155,14 +155,14 @@ To run the tests, use an **emulator** which respects the requirements of the app
 This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
 
 ### What went wrong?
-At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined in the XSD (**XSD language link here**).
+At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined on the XSD [webpage](http://www.datypic.com/sc/xsd/t-xsd_language.html).
 
 Of course, after a talk with Enrico, it was pretty clear that the idea was extremely bad and that everything needed to be rewritten from scratch to fit the constraints of the XSD definition.
 
 #### XSD Epic Story
 It took one day (13 hours precisely) to have the parsing of the XSD perfectly working and bound to the existing UI (which was before bound to the incomplete parser) because there is really no good documentation of how to parse XSD on Android on the Internet (and Laurent is not the kind of guy who will loose hours in exploring source code). 
 
-We could have used [JAXB](https://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding) (whose [best tutorial](http://www.jmdoudoux.fr/java/dej/chap-jaxb.htm) was in french) but we'd have some troubles which are really well explained [here](http://stackoverflow.com/a/5461155/2545832) so we moved to much cleaner solution called [Jibx](http://jibx.sourceforge.net/) which is [pretty well documented](http://blog.tourgeek.com/2011/12/xml-data-binding-for-java-on-android.html).
+We could have used [JAXB](https://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding) (whose [best tutorial](http://www.jmdoudoux.fr/java/dej/chap-jaxb.htm) was in french) but we'd have some troubles which are really well explained [here](http://stackoverflow.com/a/5461155/2545832), so we moved to a much cleaner solution called [Jibx](http://jibx.sourceforge.net/) which is [pretty well documented](http://blog.tourgeek.com/2011/12/xml-data-binding-for-java-on-android.html).
 
 The reasons why `Jibx`is better are:
  * It has been or, at least was, the fastest XML data binding framework for Java.
@@ -173,22 +173,22 @@ A limitation of Jibx: it fails to retain important information like TimeZone in 
 
 Actually this wasn't needed at all because the existing `app-PDPj-lib` is also doing a parsing with a repackaged version of JAXB (so we could have use it), the only problem for the team was we weren't sure if we will be kicking this `appPDPj-lib` from the project because none of us is very keen on its coding style. 
 
-So we got at a middle state with that kind of screenshot **SCREENSHOT OF POLICY EDITOR**
+So we found ourselves in a passiv state with that kind of screenshot **SCREENSHOT OF POLICY EDITOR**
 
-And then we met Enrico (18/01/2016) and there, it was pretty clear that for some limitations of the OSL (the internal language of DroidForce), Laurent won't be able to meet the highest expectations of Enrico for this feature and the whole team decided to drop the feature to something as good (or even better) for the end user which would require much less work: a XML Editor. 
+Then we met with Enrico (18/01/2016) and it was pretty clear that with the limitations of the OSL (the internal language of DroidForce), Laurent wouldn't be able to meet the highest expectations of Enrico for this feature, and the whole team decided to drop the feature to something as good (or even better) for the end user which would require much less work: a XML Editor. 
 
-There is not that much good, open source, complete XML Editor on Android but we used the one which was the most downloaded on the Play Store: [Axel](https://play.google.com/store/apps/details?id=fr.xgouchet.xmleditor) whose original source is [there](https://github.com/xgouchet/Axel).
+There are not that many complete XML Editors on Android with open source, so we used the one which was the most downloaded on the Play Store: [Axel](https://play.google.com/store/apps/details?id=fr.xgouchet.xmleditor) whose original source is [there](https://github.com/xgouchet/Axel).
 
 #### Open Source, here we come!
 
-As you will see if you click on the link, the project is developed using IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what why [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
-So we respected in some way the rule: we got something from the community and we give some improvements back! :smile: 
+As you will see if you clicked on the link, the project is developed using IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
+So in some way we respected the rule: we got something from the community and we give some improvements back! :smile: 
 
 Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support and his advices in order to get the app working.
 
 #### How we ended up?
 
-So, we decided to focus on the next features and to get something okay for the user so we included the app of @xgouchet in the project and this is automatically installed when `gradlew install` is run. The user have to choose a policy to edit and he is sent to the Axel XML Editor (btw, we made a [bugfix](https://github.com/lolobosse/DroidForce/commit/3349617628071a4d30971f389fb45909b07d585c#diff-8d44de9faf33925b3fa54c07f38d06e5R617) for 5.0 devices).
+So, we decided to focus on the next features and to get something okay for the user so we included the app of @xgouchet in the project which is automatically installed when `gradlew install` is run. The user have to choose a policy to edit and he is sent to the Axel XML Editor (btw, we made a [bugfix](https://github.com/lolobosse/DroidForce/commit/3349617628071a4d30971f389fb45909b07d585c#diff-8d44de9faf33925b3fa54c07f38d06e5R617) for 5.0 devices).
 
 ## File Explorer
 
@@ -464,7 +464,7 @@ As discussed with Enrico, the server is deployed on the server he gave us on por
 
 ### What are the other features of the server?
 
-As you can see on the RAML (**Relink to the raml**), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
+As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
  * A list of the instrumented apps that are already instrumented and available on the server to be downloaded.
  * Of course an endpoint to get the apk corresponding to a given SHA512 Hash.
  * A file server for app logo, to store and retrieve them.

@@ -473,7 +473,7 @@ As you can see on the RAML (**Relink to the raml**), there are other endpoints t
 
 Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet. **SCREENSHOT OF BOTH SCREENS**
 
-Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be reinstrumented. (You can see it on LINK TO Pontus scheme)
+Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be reinstrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
 ### The "PlayStore" feature
 

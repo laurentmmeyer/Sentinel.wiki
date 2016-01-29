@@ -375,6 +375,8 @@ Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Gri
 
 The databased used for the project is SQLite as it is simple, looked like a good fit for the initial requirements of storing a small table with APK binary data and hashes, can store terabytes of data https://www.sqlite.org/whentouse.html and seems to still offer good performance. Furthermore, it doesn't need to be configured. It turned out that many single insert statements that are currently used to insert the metadata from the F-Droid repository are slow and can take a few minutes. This can probably be improved by using a single big statement to insert the data or using a client/server database management system.
 
+Note: The hashes used in the implementation of the server always correspond to the uninstrumented versions of APKs because we try to receive data from already having an APK that is not yet instrumented.
+
 ### Why is that cool?
  * If we change the RAML, the endpoints and model classes can be generated again. Therefore much less implementation is required for changing the REST API.
  * It integrates well with Maven

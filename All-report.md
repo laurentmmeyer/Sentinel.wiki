@@ -429,13 +429,13 @@ PlatformsPath: yourpath/android-sdk-linux/platforms/
 
 ### What could have been better:
  * The RAML-To-Java code from the code generator could have been better because the handling of multipart is a bit cranky https://github.com/mulesoft/raml-for-jax-rs/issues/105 and forced us to do hack fixes. We manually edited generated endpoint interfaces to use Jersey Multipart form-data features in the generated.workaround package. This requires merging the interfaces after changing the RAML file and generating the code with the generated interfaces.
- * A java web framework that offers a more highlevel means of development would probably have been a better choice for development of an instrumentation server alone. A combination of Swagger http://swagger.io/ and generated Spring MVC Code https://projects.spring.io/spring-framework/ is an interesting choice, for example and would have probably provided a higher ease and speed of development.
+ * A java web framework that offers a more high level means of development would probably have been a better choice for development of an instrumentation server alone. A combination of Swagger http://swagger.io/ and generated Spring MVC Code https://projects.spring.io/spring-framework/ is an interesting choice, for example and would have probably provided a higher ease and speed of development.
 
 ### How did we manage the instrumentation itself?
 
 The [`Instrumentation-PEP`](https://github.com/lolobosse/DroidForce/tree/master/Instrumentation-PEP) project is our code base and we almost didn't change it, we made it bit a less verbose and solved some paths bugs to be able to package it in a (heavy) [runnable jar](https://github.com/mlin2/InstrumentationServer/blob/master/bit.jar) but we didn't change any logic of it.
 
-We had an issue running it because of the fact that Java doesn't have a proper implementation of the [`chdir`](http://perldoc.perl.org/functions/chdir.html) (in Perl) or [`os.chdir()`](http://www.tutorialspoint.com/python/os_chdir.htm) (in Python) (see [there](http://stackoverflow.com/a/840229/2545832)). So we decided not to lose time trying to find a solution and moved to an old-plain bash script! (of course, Laurent's idea, who came up with a bash in 2016?).
+We had an issue running it because of the fact that Java doesn't have a proper implementation of the [`chdir`](http://perldoc.perl.org/functions/chdir.html) (in Perl) or [`os.chdir()`](http://www.tutorialspoint.com/python/os_chdir.htm) (in Python) (see [there](http://stackoverflow.com/a/840229/2545832)). So we decided not to lose time trying to find a solution and moved to an old-plain bash script! (of course, Laurent's idea, who else can come up with a bash in 2016?).
 
 Here is the 1970's style bash who saved our server:
 ```sh

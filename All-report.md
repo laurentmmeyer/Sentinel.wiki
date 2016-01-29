@@ -369,6 +369,8 @@ To generate the code from that he uses [this library](https://github.com/mulesof
 
 The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ was chosen as an implementation of JAX-RS. Because an JAX-RS implementation is used as a framework for the backend of our instrumentation service, the instrumentation server can be integrated with other JAX-RS implementations or as a servlet with some modification. This allows the project to grow a lot and be easily extensible.
 
+It is also supposed to be possible to generate documentation from the RAML file http://raml.org/developers/document-your-api. However this doesn't work with RAML 1.0 which we used to define the API.
+
 Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Grizzly is an non-blocking input output operations https://en.wikipedia.org/wiki/Non-blocking_I/O_%28Java%29framework and will therefore scale well with many requests for instrumentation from many people.
 
 The databased used for the project is SQLite as it is simple, looked like a good fit for the initial requirements of storing a small table with APK binary data and hashes, can store terabytes of data https://www.sqlite.org/whentouse.html and seems to still offer good performance. Furthermore, it doesn't need to be configured. It turned out that many single insert statements that are currently used to insert the metadata from the F-Droid repository are slow and can take a few minutes. This can probably be improved by using a single big statement to insert the data or using a client/server database management system.

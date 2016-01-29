@@ -475,9 +475,10 @@ As discussed with Enrico, the server is deployed on the server he gave us on por
 As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
  * A list of the instrumented apps that are already instrumented and available on the server to be downloaded.
  * Of course an endpoint to get the apk corresponding to a given SHA512 Hash.
- * A file server for app logo, to store and retrieve them.
+ * An endpoint that provides app logos.
+ * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open. Has has been tested with fetching all APKs from F-Droid and trying to instrument them with a 1 minute timeout. Due to a fatal error detected by the Java Runtime Environment that happens outside of the Java Virtual Machine in native code in the frame sqlite-3.8.11.2-3fc6f6da-4c38-4319-bac9-b596f7d5cbc6-libsqlitejdbc.so+0x64427, the server however crashes after a few hours. This may be solved by investigating the error. We used OpenJDK Runtime Environment (8.0_66-b17) and sqlite-jdbc 3.8.11.2 for running the server.
 
-### How does the server returns the application? The instrumentation can take so much time!
+### How does the server return the application? The instrumentation can take so much time!
 
 Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet. **SCREENSHOT OF BOTH SCREENS**
 

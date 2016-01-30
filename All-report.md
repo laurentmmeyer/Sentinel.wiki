@@ -594,9 +594,10 @@ TimeoutForApkFetchingInMinutes: 1
 ```
 
 
-### What could have been better:
+### The issues we faced:
  * The RAML-To-Java code from the code generator could have been better because the handling of multipart is a [bit cranky](https://github.com/mulesoft/raml-for-jax-rs/issues/105) and forced us to do hack fixes. We manually edited generated endpoint interfaces to use Jersey Multipart form-data features in the generated.workaround package. This requires merging the interfaces after changing the RAML file and generating the code with the generated interfaces.
  * A java web framework that offers a more high level means of development would probably have been a better choice for development of an instrumentation server alone. A combination of [Swagger](http://swagger.io/) and generated [Spring MVC Code](https://projects.spring.io/spring-framework/) is an interesting choice, for example and would have probably provided a higher ease and speed of development.
+ * Every round of instrumentation seems to create a different byte array even though the input is the same. Testing was therefore a bit difficult since we could not test against a reference byte array in order to determine if the APK was instrumented correctly.
 
 ### How did we manage the instrumentation itself?
 

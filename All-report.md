@@ -247,6 +247,16 @@ We mixed two libraries to do the networking calls because we didn't want to spen
 ## Getting the APK on the device
 Getting the APK on the device is something relatively easy because the Android Package Manager delivers the informations we need. However, we do not have any possibility to get the path from that tool. To do so we need to call the internal package manager and our solution is an asynchronous implementation of [this SO Solution](http://stackoverflow.com/a/11013175/2545832).
 
+## Limitations of the app:
+ * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to user
+ * Using two networking stacks in the app is a good choice in this context (short timeframe and two very different usages) but **it is absolutely not a good practice**: it can lead to an overconsumption of power due to a bad synchronisation of the call to the network chip. Moreover it increase the size of the RAM used because each lib has its own cache.
+ * The process to get the installed APKs could have been an independent open source project included as a submodule; it would have been a better design (that may be done in the next months).
+ * Copy the policies from the `res` to the filesystem at the start of the `MainActivity` is not very clever.
+ * Testing is far from exhaustive and some parts are not easy to be unit tested.
+ * No global error handler in the app: an Exception = a Crash (and it happens quite often).
+ * The whole system works only between 4.0 and 4.4 (inclusive)
+ * Unable to act as a Decision Point yet.
+
 We'll try to put this part in a library to "help" the community (Objective: be published on Android Arsenal).
 
 # Instrumentation Server
@@ -548,15 +558,3 @@ Unfortunately, we didn't manage to get the whole stack and ended with a major pr
 We hope that we can solve this bug in few hours because it is the last step to a whole functioning product (from choosing your app to running it with the constraints of a policy).
 
 Nevertheless, you can use the old appPDPj to deploy the policies and you will basically end up with the same result (you just need to install it).
-
-# Global limitations of the project:
- * The general code quality is okay but some points could have been much better if we didn't constantly change the requirements of the product, for instance:
-   * The server uses RAML but Swagger would have been better because the code generator are better implemented
-   * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to user
-   * Using two networking stacks in the app is a good choice in this context (short timeframe and two very different usages) but **it is absolutely not a good practice**: it can lead to an overconsumption of power due to a bad synchronisation of the call to the network chip. Moreover it increase the size of the RAM used because each lib has its own cache.
-   * The process to get the installed APKs could have been an independent open source project include as a submodule; it would have been a better design.
-   * Copy the policies from the `res` to the filesystem at the start of the `MainActivity` is not very clever.
-   * Testing is far from exhaustive and some parts are not easy to be unit tested.
- * The server is not consistent **SEB HERE**
- * The whole system works only between 4.0 and 4.4 (inclusive)
- * 

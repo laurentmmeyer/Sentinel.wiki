@@ -422,7 +422,9 @@ The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ w
 
 It is also supposed to be possible to generate documentation from the RAML file http://raml.org/developers/document-your-api. However this doesn't work yet with RAML 1.0 which we used to define the API. The support of RAML 1.0 seems to be work in progress for both html https://github.com/raml2html/raml2html/issues/156 https://github.com/raml2html/raml2html/issues/153 and the interactive API browsing https://github.com/mulesoft/api-console/issues/190 (Both work in progress at the time of this writing.)
 
-Through writing a RAML 0.8 version of the RAML file that can be found at InstrumentationServer/raml/iaas-0-8.raml, a interactive REST API documentation can be generated. This path references the github project for the instrumentation server https://github.com/mlin2/InstrumentationServer. To generate a interactive documentation of the REST API please follow the isntructions on how to install and run raml2html here: https://github.com/raml2html/raml2html. 
+Through writing a RAML 0.8 version of the RAML file that can be found at InstrumentationServer/raml/iaas-0-8.raml, an interactive REST API documentation can be generated. A generated version of this documentation can be found in InstrumentationServer/interactive-api-documentation.html. This path references the github project for the instrumentation server https://github.com/mlin2/InstrumentationServer. To generate a interactive documentation of the REST API please follow the isntructions on how to install and run raml2html here: https://github.com/raml2html/raml2html. 
+
+Another benefit of the RAML file is automatic testing of the RAML specification against its implementation. Abao https://github.com/cybertk/abao/ has been tried to accomplish this, though the response codes did not equal the expected ones.
 
 Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Grizzly is an non-blocking input output operations https://en.wikipedia.org/wiki/Non-blocking_I/O_%28Java%29framework and will therefore scale well with many requests for instrumentation from many people.
 

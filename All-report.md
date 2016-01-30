@@ -250,14 +250,12 @@ Getting the APK on the device is something relatively easy because the Android P
 ## Limitations of the app:
  * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to user
  * Using two networking stacks in the app is a good choice in this context (short timeframe and two very different usages) but **it is absolutely not a good practice**: it can lead to an overconsumption of power due to a bad synchronisation of the call to the network chip. Moreover it increase the size of the RAM used because each lib has its own cache.
- * The process to get the installed APKs could have been an independent open source project included as a submodule; it would have been a better design (that may be done in the next months).
+ * The process to get the installed APKs could have been an independent open source project included as a submodule; it would have been a better design. We'll try to put this part in a library to "help" the community (Objective: be published on Android Arsenal! :smile: ).
  * Copy the policies from the `res` to the filesystem at the start of the `MainActivity` is not very clever.
  * Testing is far from exhaustive and some parts are not easy to be unit tested.
  * No global error handler in the app: an Exception = a Crash (and it happens quite often).
  * The whole system works only between 4.0 and 4.4 (inclusive)
  * Unable to act as a Decision Point yet.
-
-We'll try to put this part in a library to "help" the community (Objective: be published on Android Arsenal).
 
 # Instrumentation Server
 

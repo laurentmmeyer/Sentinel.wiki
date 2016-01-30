@@ -241,8 +241,78 @@ Codewise, it's very simple; It starts of by getting the path to the external sdc
 ## Play Store View 
 Not that much to say about that part because it is a `GridView` and a another `Activity` which just displays and gives the user the possibility to install some of the server's instrumented apps. See the server part for more details.
 
+![PlayStore](http://i.imgur.com/DZ6Tl8X.png)
+
 ## Networking Stack
-We mixed two libraries to do the networking calls because we didn't want to spend any time modding networking libraries. We use [Volley](https://android.googlesource.com/platform/frameworks/volley) for its speed (and the fact that Laurent works with it since 2 years) and its [JSONObjectRequest](http://developer.android.com/training/volley/request.html#request-json) which is in our case very useful (to retrieve the Play Store items). On the other hand, we use [AsyncHttp](https://github.com/koush/AndroidAsync) which is a funny and useful lib which does everything that Volley is not designed to do: large file upload, large file download, opening webserver... 
+We mixed two libraries to do the networking calls because we didn't want to spend any time modding networking libraries. We use [Volley](https://android.googlesource.com/platform/frameworks/volley) for its speed (and the fact that Laurent works with it since 2 years) and its [JSONObjectRequest](http://developer.android.com/training/volley/request.html#request-json) which is in our case very useful (to retrieve the Play Store items). On the other hand, we use [AsyncHttp](https://github.com/koush/AndroidAsync) which is a funny and useful lib which does everything that Volley is not designed to do: large file upload, large file download, webserver...
+
+To test that we used a old pattern: a `S.E.M.A.P.H.O.R.E`: Laurent got the idea from the test of the [original library](https://github.com/koush/AndroidAsync/blob/master/AndroidAsync/test/src/com/koushikdutta/async/test/HttpClientTests.java#L128) and we implemented one, just to be sure that the base of the app was working:
+
+```java
+public class UploadTest extends AndroidTestCase {
+
+    String instrumentedFilename = "instrumented.apk";
+    String nonInstrumentedFilename = "non_instrumented.apk";
+
+    private static final long TIMEOUT = 200000L;
+
+
+
+    @Override
+    protected void setUp() throws Exception {
+        super.setUp();
+        // Put the raw file in the internal files
+        Utils.writeToFile(instrumentedFilename, R.raw.instrumented, getContext(), null);
+        Utils.writeToFile(nonInstrumentedFilename, R.raw.not_instrumented, getContext(), null);
+    }
+
+    public void testGlobalSuccessfulWorkflow() throws Exception {
+        final Semaphore semaphore = new Semaphore(0);
+        File pathToSources = new File(getContext().getFilesDir(), Constants.SOURCES);
+        File pathToSinks = new File(getContext().getFilesDir(), Constants.SINKS);
+        File pathToTaintWrapper = new File(getContext().getFilesDir(), Constants.TAINT);
+        File apk = new File(getContext().getFilesDir(), nonInstrumentedFilename);
+        final String hash = Hash.createHashForFile(apk);
+        APKSender.getInstance().sendFiles(pathToSources, pathToSinks, pathToTaintWrapper, apk, new AsyncHttpClient.StringCallback() {
+            @Override
+            public void onCompleted(Exception e, AsyncHttpResponse asyncHttpResponse, String s) {
+                Log.d("UploadTest", "asyncHttpResponse:" + asyncHttpResponse);
+                assertEquals("The server didn't return 202", 202, asyncHttpResponse.code());
+                semaphore.release();
+            }
+        }, null, null, null);
+        assertTrue("Timeout on upload", semaphore.tryAcquire(TIMEOUT, TimeUnit.MILLISECONDS));
+
+        Thread.sleep(15000);
+        // We could maybe have used the same Semaphore, but we find it clearer with two.
+        final Semaphore semaphoreSuccessful = new Semaphore(0);
+        APKReceiver.getInstance().getFile(hash, new AsyncHttpClient.FileCallback() {
+            @Override
+            public void onCompleted(Exception e, AsyncHttpResponse asyncHttpResponse, File file) {
+                assertEquals("The server didn't return 200", 200, asyncHttpResponse.code());
+                String hashInstrumented = Hash.createHashForFile(file);
+                assertNotSame("The app is the same, hasn't been instrumented", hash, hashInstrumented);
+                semaphoreSuccessful.release();
+            }
+        });
+        assertTrue("Timeout on app retrieving", semaphoreSuccessful.tryAcquire(TIMEOUT, TimeUnit.MILLISECONDS));
+
+    }
+
+
+    @Override
+    protected void tearDown() throws Exception {
+        super.tearDown();
+        // Delete the raw file which have been copied
+        File instrumented = new File(getContext().getFilesDir(), instrumentedFilename);
+        File notInstrumented = new File(getContext().getFilesDir(), nonInstrumentedFilename);
+        instrumented.delete();
+        notInstrumented.delete();
+    }
+}
+```
+
+We wanted to put that in the report because we found that this mix of old school computer science and modern mobile development was pretty funny!
 
 ## Getting the APK on the device
 Getting the APK on the device is something relatively easy because the Android Package Manager delivers the informations we need. However, we do not have any possibility to get the path from that tool. To do so we need to call the internal package manager and our solution is an asynchronous implementation of [this SO Solution](http://stackoverflow.com/a/11013175/2545832).

@@ -176,7 +176,7 @@ To run the tests, use an **emulator** which respects the requirements of the app
 This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
 
 ### What went wrong?
-At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined on the XSD [webpage](http://www.datypic.com/sc/xsd/t-xsd_language.html).
+At first, Laurent was having a really bad approach: he took the examples and wrote a decent parser for these example but not for the language as it was defined on the [XSD](https://github.com/lolobosse/DroidForce/blob/master/xsd.zip)
 
 Of course, after a talk with Enrico, it was pretty clear that the idea was extremely bad and that everything needed to be rewritten from scratch to fit the constraints of the XSD definition.
 
@@ -540,3 +540,7 @@ Therefore, we tried to instrument few apps from the [FDroid Repository](https://
 * Because of time reasons and because only one person implemented all the features of the server, too few tests were written. 
 * Currently, only png logos are supported because they get returned on the endpoint with the .png extension. Some logo, out of this reason or another unknown reason, do not show up in the app store.
 * A big limitation is that only one version of an instrumented APK can currently be saved on the server. Subsequent requests for the same APK will not be instrumented and the first instrumentation of an APK corresponding to a hash will be returned. Also, some database accesses make usage of the "HASH" (SHA 512 hash) and "SHA256HASH" (SHA 256 hash) fields. They are therefore set to be UNIQUE. This can be changed by accessing by the ID and APKID fields in the tables APKS and METADATA, respectively, implementing the methods in the data access objects differently and removing the UNIQUE statements.
+
+# What is still not working?
+
+Unfortunately, we didn't manage to get the whole stack and ended with a major problem: the app starts the Decision Point as a Service and seems to be able to deploy policies properly but we have a big trouble, the apps which are being instrumented do not find the decision point even if we didn't change any name or reference compared to the original version ([appPDPj](https://github.com/secure-software-engineering/DroidForce/blob/master/appPDPj/src/de/tum/in/i22/uc/pdp/android/appPDP.java)). We hope we can solve this bug in few hours and it is the last step to a whole functioning product (from choosing your app to running it with the constraints of a policy). 

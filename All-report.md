@@ -370,6 +370,52 @@ schemas:
                 example: !include examples/error-response.json
 ```
 
+The REST API of the server is therefore implemented as follows:
+
+# IaaS API documentation version v2
+
+---
+
+## /instrument
+
+### /instrument/withmetadata
+
+* **post**: Instrument an apk file based on the configuration files attached
+to the request and store its logo, app name and package name in the database.
+
+### /instrument/withoutmetadata
+
+* **post**: Instrument an apk file based on the configuration files attached
+to the request
+
+### /instrument/all
+A count and list of the SHA 512 hashes of all instrumented APKs
+
+* **get**: Retrieve a list of instrumented apk files
+
+### /instrument/{apkHash}
+
+* **get**: Retrieve the binary dump of the instrumented apk file based on its hash sum value.
+The hash value is calculated from the non-instrumented apk with sha512.
+
+## /metadata
+
+### /metadata/all
+Get a list of all the metadata saved on the server.
+
+* **get**: Retrieve a list of all the metadata of all instrumented apps
+
+### /metadata/instrumented
+Get a list of the metadata saved on the server.
+
+* **get**: Retrieve a list of all the metadata of all instrumented apps
+
+### /metadata/logo/{apkHash}
+
+* **get**: Retrieve the logo of the APK corresponding to the hash.
+
+
+
 To generate the code from that he uses [this library](https://github.com/mulesoft/raml-for-jax-rs) and it had some important issues concerning the `Multipart` that were already reported [here](https://github.com/mulesoft/raml-for-jax-rs/issues/105)
 
 The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ was chosen as an implementation of JAX-RS. Because an JAX-RS implementation is used as a framework for the backend of our instrumentation service, the instrumentation server can be integrated with other JAX-RS implementations or as a servlet with some modification. This allows the project to grow a lot and be easily extensible.

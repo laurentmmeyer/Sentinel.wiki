@@ -559,7 +559,7 @@ ForwardedPort: 8080
 
 [Directories]
 # The directory the files created for instrumentation should be saved in
-DataDirectory: /home/sebastian/code/sentinel/InstrumentationServer/instrumentation-server-jobs
+DataDirectory: your/path/InstrumentationServer/instrumentation-server-jobs
 
 # Should the directory be deleted after instrumentation?
 DeleteDataDirectory: false

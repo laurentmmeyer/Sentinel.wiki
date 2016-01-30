@@ -541,7 +541,7 @@ mvn exec:java
 
 ```
 
- * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was adapted by Sebastian in the current server project.
+ * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 
 ```
 [URL]

@@ -10,7 +10,7 @@ Following is the technical report about the project. It may be a bit too much in
 Individuals, organizations, and large form companies all share an interest in protecting different forms of information. Intellectual properties, trade secrets, sensitive information, personal data, are all potential targets for hackers and organizations which could be used for money extortion, blackmail, or other destructive purposes. 
 The unwanted or unintended leakage of information to third-parties like this is therefore an issue, and the importance of proper security should supposedly be of great interest. However, a recent report from McAfee shows that the number of cyber attacks is increasing, showing in the potential profit made from this kind of business. Furthermore, the report admits in the unexpected transformation of cybercrime into a full industrial business, suggesting that the awareness of security and solutions for countermeasures should be taken seriously.
 
-Smartphones are in today's society more or less considered to be a mobile personal inventory that can be accessed by the user at any given time. These devices have a built-in nature to always be connected to different networks and services (e.g. Mobile-data, LTE, GPS) due to consumer expectations and marketing standards. The mobile applications that uses these functions is available for download on the Google Play store (android), or iTunes (iOS), and the number of them is increasing continuously. As a result, the time and resource required to properly scrutinize every single one of them is close to impossible. Put these facts together and it is pretty easy to imagine that sensitive data is leaping a high risk of escaping out of a users control.
+Smartphones are in today's society more or less considered to be a mobile personal inventory that can be accessed by the user at any given time. These devices have a built-in nature to always be connected to different networks and services (e.g. Mobile-data, LTE, GPS) due to consumer expectations and marketing standards. The mobile applications that uses these functions is available for download on the Google Play store (android), or iTunes (iOS), and the number of them is increasing continuously. As a result, the time and resource required to properly scrutinize every single one of them is close to impossible. Put these facts together and it is pretty easy to imagine that sensitive data is at a high risk of escaping out of users control.
 
 Pre-installed applications that comes with a brand new device usually does not cover all of the usage a unit goes through during its lifetime. Consumers who are seeking new interesting features for their devices can with a few touches download and install any published application available to them. The only thing acting as intervention is the acceptance of user-permissions and the consumers trust of the applications intentions. As the vast majority of users cannot judge the trustworthiness of the code that is contained within the application, ill-intentioned software will slip by unnoticed. Furthermore, users currently does not have that much power regarding the installation process in terms of control. For example, an application may request the permission to the user's contact information and internet access, seemingly not in need of one or the other but insisting that it will not function properly without both. In the end the user grants both permissions due to these limitations and runs the risk of malicious software accessing personal data.
 
@@ -33,7 +33,7 @@ The concept behind this implementation is fairly simple, the flow of data on And
  * Android 6 is different in these points, we won't talk about it.
 
 
-So you may agree on all these points and ask yourself, **how can an almost unknown software solve what we can call an OS Design Error** (at least, if you care about your privacy)?
+So you may agree on all these points and you ask yourself, **how can an almost unknown software solve what we can call an OS Design Error** (at least, if you care about your privacy)?
 
 ### What does DroidForce do?
 
@@ -52,7 +52,7 @@ That's what the InstrumentationPEP project was designed for! It basically takes 
 
 ### What? A boolean check?
 
-Yes, to be able to see which app is leaking your data and send viruses to its creator is already a really good thing, but **what about avoiding these data to be sent in the first place?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will then return a boolean based on a user-defined policy.
+Yes! To be able to see which app is leaking your data and send viruses to its creator is already a really good thing, **what about avoiding these data to be sent in the first place?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will then return a boolean based on a user-defined policy.
 
 ### Wait, wait policies that I need to define? Decision Point? What are you talking about?
 
@@ -95,7 +95,21 @@ But do not worry, there is some templates and we hope to have more soon!
 Our Practical Course supervisor made us aware of some limitations of DroidForce that we would somehow need to tackle:
  * User Experience is really bad (we need to download the app, instrument it, move it to the device and then install it, all that from a powerful enough computer).
  * The policies cannot be created/modified on the device.
- * Instrument all the apps of the system is a pain and without doing that, we cannot guarantee that the system is proof because of these possible scenarios: **PONTUS SCHEME**
+ * Instrument all the apps of the system is a pain and without doing that, we cannot guarantee that the system is proof because of these possible scenarios:
+
+
+### Leakage one:
+![leakage 1](http://i.imgur.com/c65o1En.png)
+
+
+### Leakage two:
+![leakage 2](http://i.imgur.com/fThGiPf.png)
+
+
+### Ideal scenario:
+![Ideal scenario](http://i.imgur.com/2IAAJFy.png)
+
+
  * The native calls are not instrumented at all, so basically instrumenting apps like Facebook, which do a massive usage of native methods (use of the [NDK](http://developer.android.com/tools/sdk/ndk/index.html)), doesn't work.
  * The policy language is not very intuitive (but we broke our teeth on this problem)
  * There a is a critical lack of documentation as it wasn't thought to be used by external people.
@@ -139,6 +153,8 @@ A good overview of the basic structure is illustrated with this scheme:
 
 ![Server workflow](http://i.imgur.com/GcKDHZ3.png)
 
+*Note that this does not cover the workflow of the whole application
+
 #App Sentinel
 
 ## Requirements
@@ -148,7 +164,7 @@ The app is running from Android versions 4.0 to 4.4. We could probably have incl
 
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
-So, basically, the first commits were setting the libs/model classes which we used to structured the app and build the UI with, and the we worked on connecting the app with the server and documenting/refractoring the code properly.
+So, basically, the first commits were setting the libs/model classes which we used to structured the app and build the UI with, and then we worked on connecting the app with the server and documenting/refractoring the code properly.
 
 ## Code quality and tests
 
@@ -182,11 +198,11 @@ So we found ourselves in a passiv state with that kind of screenshot **SCREENSHO
 
 Then we met with Enrico (18/01/2016) and it was pretty clear that with the limitations of the OSL (the internal language of DroidForce), Laurent wouldn't be able to meet the highest expectations of Enrico for this feature, and the whole team decided to drop the feature to something as good (or even better) for the end user which would require much less work: a XML Editor. 
 
-There are not that many complete XML Editors on Android with open source, so we used the one which was the most downloaded on the Play Store: [Axel](https://play.google.com/store/apps/details?id=fr.xgouchet.xmleditor) whose original source is [there](https://github.com/xgouchet/Axel).
+There are not that many complete XML Editors on Android with open source, so we used the one which was the most downloaded one on the Play Store: [Axel](https://play.google.com/store/apps/details?id=fr.xgouchet.xmleditor) whose original source is [there](https://github.com/xgouchet/Axel).
 
 #### Open Source, here we come!
 
-As you will see if you clicked on the link, the project is developed using IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to repush the project totally.
+As you will see if you clicked on the link, the project is developed using IntelliJ and, as we try to use the latest standards, we needed to move it to Gradle. That's what [Laurent's clone](https://github.com/lolobosse/Axel2) is doing and the changes were so important (lots of 9.png changes, libs moved, submodules deletion...) that we needed to re-push the project totally.
 So in some way we respected the rule: we got something from the community and we give some improvements back! :smile: 
 
 Btw, we'd like to thank [@xgouchet](https://github.com/xgouchet) for his support and his advices in order to get the app working.
@@ -210,9 +226,9 @@ Codewise, it's very simple; It starts of by getting the path to the external sdc
  * It is not possible to select multiple files. 
 
 ### What could be improved?
- * Better icons
- * A move conventional system for navigating through directories
- * Possibility to select multiple APK's, or sinks, sources, and taint wrapper all in one go.
+ * Separate icon for each file extension
+ * A more convenient system for navigating up and down through directories
+ * Possibility to select multiple APK's, or, sinks, sources, and taint wrapper all in one go.
 
 ## Play Store View 
 Not that much to say about that part because it is a `GridView` and a another `Activity` which just displays and gives the user the possibility to install some of the server's instrumented apps. See the server part for more details.
@@ -231,7 +247,7 @@ That's also an interesting part because we were two teams at the beginning worki
 
 If you're curious about multithreading in Python and Websocket, checkout the repo [here](https://github.com/lolobosse/InstrumentationServer).
 
-The approach of Sebastian was very different and much more academic, he used a [RAML](http://raml.org/) file to define his interface (his endpoints) and generate code from that, here is the current RAML file for instance:
+The approach of Sebastian was very different and much more academic, he used a [RAML](http://raml.org/) file to define his interface (his endpoints) and generate code from that. Here is the current RAML file for instance:
 
 ```raml
 #%RAML 1.0
@@ -370,61 +386,11 @@ schemas:
                 example: !include examples/error-response.json
 ```
 
-The REST API of the server is therefore implemented as follows:
-
-# IaaS API documentation version v2
-
----
-
-## /instrument
-
-### /instrument/withmetadata
-
-* **post**: Instrument an apk file based on the configuration files attached
-to the request and store its logo, app name and package name in the database.
-
-### /instrument/withoutmetadata
-
-* **post**: Instrument an apk file based on the configuration files attached
-to the request
-
-### /instrument/all
-A count and list of the SHA 512 hashes of all instrumented APKs
-
-* **get**: Retrieve a list of instrumented apk files
-
-### /instrument/{apkHash}
-
-* **get**: Retrieve the binary dump of the instrumented apk file based on its hash sum value.
-The hash value is calculated from the non-instrumented apk with sha512.
-
-## /metadata
-
-### /metadata/all
-Get a list of all the metadata saved on the server.
-
-* **get**: Retrieve a list of all the metadata of all instrumented apps
-
-### /metadata/instrumented
-Get a list of the metadata saved on the server.
-
-* **get**: Retrieve a list of all the metadata of all instrumented apps
-
-### /metadata/logo/{apkHash}
-
-* **get**: Retrieve the logo of the APK corresponding to the hash.
-
-
-
 To generate the code from that he uses [this library](https://github.com/mulesoft/raml-for-jax-rs) and it had some important issues concerning the `Multipart` that were already reported [here](https://github.com/mulesoft/raml-for-jax-rs/issues/105)
 
 The code generated is JAX-RS code which is why Jersey https://jersey.java.net/ was chosen as an implementation of JAX-RS. Because an JAX-RS implementation is used as a framework for the backend of our instrumentation service, the instrumentation server can be integrated with other JAX-RS implementations or as a servlet with some modification. This allows the project to grow a lot and be easily extensible.
 
-It is also supposed to be possible to generate documentation from the RAML file http://raml.org/developers/document-your-api. However this doesn't work yet with RAML 1.0 which we used to define the API. The support of RAML 1.0 seems to be work in progress for both html https://github.com/raml2html/raml2html/issues/156 https://github.com/raml2html/raml2html/issues/153 and the interactive API browsing https://github.com/mulesoft/api-console/issues/190 (Both work in progress at the time of this writing.)
-
-Through writing a RAML 0.8 version of the RAML file that can be found at InstrumentationServer/raml/iaas-0-8.raml, an interactive REST API documentation can be generated. A generated version of this documentation can be found in InstrumentationServer/interactive-api-documentation.html. This path references the github project for the instrumentation server https://github.com/mlin2/InstrumentationServer. To generate a interactive documentation of the REST API please follow the isntructions on how to install and run raml2html here: https://github.com/raml2html/raml2html. 
-
-Another benefit of the RAML file is automatic testing of the RAML specification against its implementation. Abao https://github.com/cybertk/abao/ has been tried to accomplish this, though the response codes did not equal the expected ones.
+It is also supposed to be possible to generate documentation from the RAML file http://raml.org/developers/document-your-api. However this doesn't work yet with RAML 1.0 which we used to define the API. The work for it to work seems to be in progress for both html https://github.com/raml2html/raml2html/issues/156 https://github.com/raml2html/raml2html/issues/153 and the interactive API browsing https://github.com/mulesoft/api-console/issues/190 (Both work in progress at the time of this writing.)
 
 Furthermore, a Grizzly https://grizzly.java.net/ HTTP server is used because Grizzly is an non-blocking input output operations https://en.wikipedia.org/wiki/Non-blocking_I/O_%28Java%29framework and will therefore scale well with many requests for instrumentation from many people.
 

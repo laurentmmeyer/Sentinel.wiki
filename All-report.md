@@ -515,28 +515,53 @@ mvn exec:java
  * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 
 ```
-# The URL the server will run on
 [URL]
+# The URL the server will run on
 ServerUrl: http://your.domain.org
 
-# The port the server will run on
+
 [Port]
+# The port the server will run on
 ServerPort: 8080
-# The port the server can be accessed at from the sentinel app. If no value is set, the server assumes ServerPort to be the #port that is accessable by the sentinel app.
-ForwardedPort: 443
+
+# In case the port to the server is forwarded, specify the forwarded port
+ForwardedPort: 8080
+
+
+[Directories]
+# The directory the files created for instrumentation should be saved in
+DataDirectory: /home/sebastian/code/sentinel/InstrumentationServer/instrumentation-server-jobs
+
+# Should the directory be deleted after instrumentation?
+DeleteDataDirectory: false
+
 
 [Android Jar]
 # Path to android Jar
 androidJarPath: your/path/android-sdk-linux/platforms/android-19/android.jar
 
 [Keystore]
+# The absolute path to the keystore
 keyStorePath: your/path/Keystores/instrumentationKeystore
+
+# The alias of the keystore
 alias: instrumentationKeystore
+
+# The pass of the keystore
 storePass: your_password
 
-[Android]
-# Android Platform Path
-PlatformsPath: yourpath/android-sdk-linux/platforms/
+
+[Fetch]
+# Fetch APK metadata form F-Droid
+fetchMetadata:  false
+
+# The URL to the xml to fetch the metadata from
+metadataXmlURL: https://f-droid.org/repo/index.xml
+
+# Fetch APKs from F-Droid
+fetchFdroidApks: false
+
+TimeoutForApkFetchingInMinutes: 1
 ```
 
 
@@ -600,13 +625,13 @@ Yes! That was an issue and we actually solved it using the simplest possible sol
 ![Chart](http://i.imgur.com/X3NikMR.png)
 
 
-Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be reinstrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
+Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be re-instrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
 ### The "PlayStore" feature
 
 We think that in order to have an interesting amount of testers, we need to have a little amount of apps which are instrumented so that the user can understand how precious this instrumentation could be.
 
-Therefore, we tried to instrument few apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy.
+Therefore, we have instrumented many apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy.
 
 ![PlayStore](http://i.imgur.com/DZ6Tl8X.png)
 
@@ -617,11 +642,11 @@ Therefore, we tried to instrument few apps from the [FDroid Repository](https://
  * If an non-instrumented app arrives to the server with the same hash as one which already been instrumented but with different sources, sinks and/or taintWrapper, it won't get instrumented, we just match the hash.
  * It has an limited amount of RAM like every machine, so we suppose that sending it 1000's of apps is very likely to make it crash or lead to unexpected errors.
  * Due to a fatal error while fetching F-Droid APKs that is detected by the Java Runtime Environment that happens outside of the Java Virtual Machine in native code in the frame sqlite-3.8.11.2-3fc6f6da-4c38-4319-bac9-b596f7d5cbc6-libsqlitejdbc.so+0x64427, the server however crashes after a few hours. This may be solved by investigating the error. We used OpenJDK Runtime Environment (8.0_66-b17) and sqlite-jdbc 3.8.11.2 for running the server.
-* Currently the server fetches remote repository APKs in one single thread because we also want it to be able to handle instrumentation from the sentinel app at the same time. With a stronger server, it would be easy however to split up the list of links to APKs and let several threads instrument them. This may be done with a thread pool.
-* The database queries and Data Access Objects should be improved to handle more special cases with instrumentation data. [Hibernate](http://hibernate.org/) could be used to handle the database queries better than with Strings and prepared statements. For example, model classes for the database could be generated and queries could be written with methods instead of Strings. SQLite is probably not the best choice for an instrumentation server since it takes a long time (about three to five minutes) for the metadata fetching to be done because single transactions are written to the database file.
-* Because of time reasons and because only one person implemented all the features of the server, too few tests were written. 
-* Currently, only png logos are supported because they get returned on the endpoint with the .png extension. Some logo, out of this reason or another unknown reason, do not show up in the app store.
-* A big limitation is that only one version of an instrumented APK can currently be saved on the server. Subsequent requests for the same APK will not be instrumented and the first instrumentation of an APK corresponding to a hash will be returned. Also, some database accesses make usage of the "HASH" (SHA 512 hash) and "SHA256HASH" (SHA 256 hash) fields. They are therefore set to be UNIQUE. This can be changed by accessing by the ID and APKID fields in the tables APKS and METADATA, respectively, implementing the methods in the data access objects differently and removing the UNIQUE statements.
+ * Currently the server fetches remote repository APKs in one single thread because we also want it to be able to handle instrumentation from the sentinel app at the same time. With a stronger server, it would be easy however to split up the list of links to APKs and let several threads instrument them. This may be done with a thread pool.
+ * The database queries and Data Access Objects should be improved to handle more special cases with instrumentation data. [Hibernate](http://hibernate.org/) could be used to handle the database queries better than with Strings and prepared statements. For example, model classes for the database could be generated and queries could be written with methods instead of Strings. SQLite is probably not the best choice for an instrumentation server since it takes a long time (about three to five minutes) for the metadata fetching to be done because single transactions are written to the database file.
+ * Because of time reasons and because only one person implemented all the features of the server, too few tests were written. 
+ * Currently, only png logos are supported because they get returned on the endpoint with the .png extension. Some logo, out of this reason or another unknown reason, do not show up in the app store.
+ * A big limitation is that only one version of an instrumented APK can currently be saved on the server. Subsequent requests for the same APK will not be instrumented and the first instrumentation of an APK corresponding to a hash will be returned. Also, some database accesses make usage of the "HASH" (SHA 512 hash) and "SHA256HASH" (SHA 256 hash) fields. They are therefore set to be UNIQUE. This can be changed by accessing by the ID and APKID fields in the tables APKS and METADATA, respectively, implementing the methods in the data access objects differently and removing the UNIQUE statements.
 
 # What is still not working?
 

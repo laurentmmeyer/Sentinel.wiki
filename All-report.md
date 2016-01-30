@@ -194,7 +194,8 @@ A limitation of Jibx: it fails to retain important information like TimeZone in 
 
 Actually this wasn't needed at all because the existing `app-PDPj-lib` is also doing a parsing with a repackaged version of JAXB (so we could have use it), the only problem for the team was we weren't sure if we will be kicking this `appPDPj-lib` from the project because none of us is very keen on its coding style. 
 
-So we found ourselves in a passiv state with that kind of screenshot **SCREENSHOT OF POLICY EDITOR**
+So we found ourselves in a passiv state with that kind of screenshot
+![photo](http://i.imgur.com/B8L5zIS.png)
 
 Then we met with Enrico (18/01/2016) and it was pretty clear that with the limitations of the OSL (the internal language of DroidForce), Laurent wouldn't be able to meet the highest expectations of Enrico for this feature, and the whole team decided to drop the feature to something as good (or even better) for the end user which would require much less work: a XML Editor. 
 
@@ -505,7 +506,10 @@ As you can see on the [RAML](http://raml.org/), there are other endpoints than t
 
 ### How does the server return the application? The instrumentation can take so much time!
 
-Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet. **SCREENSHOT OF BOTH SCREENS**
+Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet
+
+![chart](http://i.imgur.com/rS2HQ0U.png)
+
 
 Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be reinstrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
@@ -513,7 +517,10 @@ Also to reduce the computation needed on the server, we hash the app and when it
 
 We think that in order to have an interesting amount of testers, we need to have a little amount of apps which are instrumented so that the user can understand how precious this instrumentation could be.
 
-Therefore, we tried to instrument few apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy. **SCREENSHOT OF THE PLAY STORE FRAGMENT**
+Therefore, we tried to instrument few apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy.
+
+![PlayStore](http://i.imgur.com/Li5wLHD.png?1)
+
 
 ### Limitations of the server
  * Overall robustness: The backend for the service has been written by Sebastian alone and has not been thoroughly tested. Therefore while the basic use cases work with the Sentinel app and the server, other cases might not be handled well by the server. To tackle this issue, more people testing and developing the server would be needed.

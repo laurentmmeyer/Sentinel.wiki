@@ -667,7 +667,7 @@ Therefore, we have instrumented many apps from the [FDroid Repository](https://f
 
 
 ### Limitations of the server
- * One big limitation of the server is security: All interaction is done via http. Therefore, you can not be sure the app you receive from the server and send to the server was not tempered with other than checking the SHA 512 hash of the APK.
+ * One big limitation of the server is security: All interaction is done via http. Therefore, you can not be sure the app you receive from the server or send to the server was not tempered with.
  * Overall robustness: The backend for the service has been written by Sebastian alone and has not been thoroughly tested. Therefore while the basic use cases work with the Sentinel app and the server, other cases might not be handled well by the server. To tackle this issue, more people testing and developing the server would be needed.
  * After some time, the database seems to enter an erroneous state such that no APKs can be fetched anymore and also the sentinel app doesn't seem to be able to work with the server in that case. We do not know why this happens. It could be that a series of requests sent to the server puts the database in this state through the operations that are executed in the implementation or a bug in the implementation of the access to SQLite from java.
  * If an non-instrumented app arrives to the server with the same hash as one which already been instrumented but with different sources, sinks and/or taintWrapper, it won't get instrumented, we just match the hash.

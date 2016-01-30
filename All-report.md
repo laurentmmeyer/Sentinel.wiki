@@ -543,4 +543,20 @@ Therefore, we tried to instrument few apps from the [FDroid Repository](https://
 
 # What is still not working?
 
-Unfortunately, we didn't manage to get the whole stack and ended with a major problem: the app starts the Decision Point as a Service and seems to be able to deploy policies properly but we have a big trouble, the apps which are being instrumented do not find the decision point even if we didn't change any name or reference compared to the original version ([appPDPj](https://github.com/secure-software-engineering/DroidForce/blob/master/appPDPj/src/de/tum/in/i22/uc/pdp/android/appPDP.java)). We hope we can solve this bug in few hours and it is the last step to a whole functioning product (from choosing your app to running it with the constraints of a policy). 
+Unfortunately, we didn't manage to get the whole stack and ended with a major problem: the app starts the Decision Point as a Service and seems to be able to deploy policies properly but we have a big trouble, the apps which are being instrumented do not find the decision point even if we didn't change any name or reference compared to the original version ([appPDPj](https://github.com/secure-software-engineering/DroidForce/blob/master/appPDPj/src/de/tum/in/i22/uc/pdp/android/appPDP.java)).
+
+We hope that we can solve this bug in few hours because it is the last step to a whole functioning product (from choosing your app to running it with the constraints of a policy).
+
+Nevertheless, you can use the old appPDPj to deploy the policies and you will basically end up with the same result (you just need to install it).
+
+# Global limitations of the project:
+ * The general code quality is okay but some points could have been much better if we didn't constantly change the requirements of the product, for instance:
+   * The server uses RAML but Swagger would have been better because the code generator are better implemented
+   * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to user
+   * Using two networking stacks in the app is a good choice in this context (short timeframe and two very different usages) but **it is absolutely not a good practice**: it can lead to an overconsumption of power due to a bad synchronisation of the call to the network chip. Moreover it increase the size of the RAM used because each lib has its own cache.
+   * The process to get the installed APKs could have been an independent open source project include as a submodule; it would have been a better design.
+   * Copy the policies from the `res` to the filesystem at the start of the `MainActivity` is not very clever.
+   * Testing is far from exhaustive and some parts are not easy to be unit tested.
+ * The server is not consistent **SEB HERE**
+ * The whole system works only between 4.0 and 4.4 (inclusive)
+ * 

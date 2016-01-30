@@ -245,6 +245,7 @@ Codewise, it's very simple; It starts of by getting the path to the external sdc
 Not that much to say about that part because it is a `GridView` and a another `Activity` which just displays and gives the user the possibility to install some of the server's instrumented apps. See the server part for more details.
 
 ![PlayStore](http://i.imgur.com/DZ6Tl8X.png)
+![PlayStoreDetail](http://i.imgur.com/PbiTmAa.png)
 
 ## Networking Stack
 We mixed two libraries to do the networking calls because we didn't want to spend any time modding networking libraries. We use [Volley](https://android.googlesource.com/platform/frameworks/volley) for its speed (and the fact that Laurent works with it since 2 years) and its [JSONObjectRequest](http://developer.android.com/training/volley/request.html#request-json) which is in our case very useful (to retrieve the Play Store items). On the other hand, we use [AsyncHttp](https://github.com/koush/AndroidAsync) which is a funny and useful lib which does everything that Volley is not designed to do: large file upload, large file download, webserver...

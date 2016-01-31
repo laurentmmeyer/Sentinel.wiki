@@ -607,7 +607,7 @@ fetchFdroidApks: false
 TimeoutForApkFetchingInMinutes: 1
 ```
 
- * Lastly, run the following commands from your terminal:
+ # Lastly, run the following commands from your terminal:
 ```
 This will generate all the model classes and endpoint interfaces defined in InstrumentationServer/raml/iaas.raml
 mvn raml:generate

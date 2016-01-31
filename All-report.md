@@ -555,7 +555,7 @@ git clone https://github.com/mlin2/InstrumentationServer.git
 
 cd InstrumentationServer
 
-```
+```ini
 Create a config.ini:
 To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 The instrumentation server needs a file named config.ini in the project root folder. This is an example of what the config file must include:

@@ -31,7 +31,7 @@ A sink is a method where private information would escape from the application. 
 # Is it legal?
 Nope, but we like danger!
 
-Actually it is a complicated story: Google do not authorise to decompress and analyse the content of the Play Store app and this app allows that. So when using the instrumentation process, you're violating Google Rules. However, the Play Store we use is coming from the FDroid Repo and these are only open source apps, so we can do it :smile: 
+Actually it is a complicated story: Google do not authorise to decompress and analyse the content of the Play Store apps and we're doing exactly that. So when using the instrumentation process, you're violating Google Rules. However, the apps for our "PlayStore" are coming from the FDroid Repo and these are only open source apps, that is legal :smile: 
 
 # Where is the file sent?
 To a server hosted at the TUM but you're free to run your version of the server, code is [there](https://github.com/mlin2/InstrumentationServer)

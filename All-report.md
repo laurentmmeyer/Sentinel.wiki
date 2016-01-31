@@ -522,6 +522,7 @@ Note: The hashes used in the implementation of the server always correspond to t
  * It integrates well with Maven
  * It's just clean software engineering.
  * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there:
+ * Extending the server or including it in a bigger Java server project will be possible.
 
 
 ### Dependencies of the server

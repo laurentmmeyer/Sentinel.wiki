@@ -547,16 +547,16 @@ All of the above except the android jar file have to be added to your [PATH] (ht
 ### Running the server
 The steps to get the server running are as follows:
 
-```
 Run in a terminal:
+```
 git clone https://github.com/mlin2/InstrumentationServer.git
 
 cd InstrumentationServer
 
+```
 Create a config.ini:
  * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 The instrumentation server needs a file named config.ini in the project root folder. This is an example of what the config file must include:
-```
 ```
 [URL]
 # The URL the server will run on

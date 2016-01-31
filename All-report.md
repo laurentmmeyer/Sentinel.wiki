@@ -605,12 +605,13 @@ The [`Instrumentation-PEP`](https://github.com/lolobosse/DroidForce/tree/master/
 
 We had an issue running it because of the fact that Java doesn't have a proper implementation of the [`chdir`](http://perldoc.perl.org/functions/chdir.html) (in Perl) or [`os.chdir()`](http://www.tutorialspoint.com/python/os_chdir.htm) (in Python) (see [there](http://stackoverflow.com/a/840229/2545832)). So we decided not to lose time trying to find a solution and moved to an old-plain bash script! (of course, Laurent's idea, who else can come up with a bash in 2016?).
 
-Here is the 1970's style bash who saved our server:
+Here is the 1970's style bash that saved our server:
 ```sh
 #!/bin/bash
 
-# This bash script is responsible for the instrumentation because of Java bad design.
-# This bash script works because it runs the instrumentation in a standalone process.
+# This bash script runs the instrumentation because we could not get a call to the DroidForce project
+# to run the instrumentation correctly.
+# This bash script works because it runs the instrumentation in a process.
 
 clear
 
@@ -618,23 +619,27 @@ echo The instrumentation service starts now
 
 echo Be ready $USER !
 
-cd InstrumentationPEP
+# Go to InstrumentationDependencies directory to provide all dependencies for DroidForce.jar
+cd InstrumentationDependencies
 
 pwd
 
 ls
-
-echo java -jar ../bit.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
-java -jar ../bit.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
-
+# "m" as a suffix of the timeout argument tells timeout that the time is in minutes
+echo timeout ${13}m java -jar DroidForce.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
+/usr/bin/timeout ${13}m java -jar DroidForce.jar -sourceFile $1 -sinkFile $2 -taintWrapper $4 -apkFile $3 -o $5 -j -androidJar $6
+if [ $? == 0 ]; then
 
 echo The APK gets now signed
 # Sign the APK
 jarsigner -verbose -keystore $8 -storepass ${10} -signedjar ${11} $7 $9
 
-echo The APK gets now aligned
-# Align APK
+echo Previous signatures are now removed from the APK
+#TODO is this needed?
+#Delete previous signatures
 zipalign -v 4 ${11} ${12}
+
+fi
 ```
 
 ### Where is this server deployed?

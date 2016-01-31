@@ -779,7 +779,7 @@ We hope that we can solve this bug in few hours because it is the last step to a
 Nevertheless, you can use the old appPDPj to deploy the policies and you will basically end up with the same result (you just need to install it).
 
 ## Conclusion
-We had a lot of fun working at this project and we think we proved the basic use cases of getting an APK instrumented or browsing an app store filled with instrumented apps. All of us put much effort into creating a nice interaction between the Sentinel app and the instrumentation server and we hope you will have fun trying it out. Also, if you are interested in this topic you are welcome to further develop and improve it.
+We had a lot of fun working at this project and we think this project shows the basic use cases of getting an APK instrumented or browsing an app store filled with instrumented apps. All of us put much effort into creating a nice interaction between the Sentinel app and the instrumentation server and we hope you will have fun trying it out. Also, if you are interested in this topic you are welcome to further develop and improve it.
 Happy instrumenting!
 
 Lolo, Pontus and Seb

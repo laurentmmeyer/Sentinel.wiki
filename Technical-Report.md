@@ -562,7 +562,18 @@ The instrumentation server needs a file named config.ini in the project root fol
 ```ini
 [URL]
 # The URL the server will run on
-ServerUrl: http://your.domain.org
+ServerUrl: https://your.domain.org
+
+
+[Security]
+# Whether or not to enable HTTPS on the server.
+enableHTTPS: true
+
+# The absolute path to the app signing keystore
+keyStorePathSecurity: your/path/SecurityKeystore
+
+# The password of the security keystore
+storePassSecurity: security_password
 
 
 [Port]
@@ -584,6 +595,7 @@ DeleteDataDirectory: true
 [Android Jar]
 # Path to android Jar
 androidJarPath: your/path/android-sdk-linux/platforms/android-19/android.jar
+
 
 [Keystore]
 # The absolute path to the keystore
@@ -610,7 +622,7 @@ TimeoutForApkFetchingInMinutes: 1
 ```
 An example .ini file is included in the project root.
 
-The tests for the server additionally need a config file at src/test/java/org/sentinel/instrumentationserver. Agai, an example file is given at this location:
+The tests for the server additionally need a config file at src/test/java/org/sentinel/instrumentationserver. You can, however, just adapt your normal config file to be similar to this example: 
 
 ```ini
 [URL]
@@ -624,6 +636,20 @@ ServerPort: 8080
 
 # In case the port to the server is forwarded, specify the forwarded port
 ForwardedPort: 8080
+
+ServerUrl: https://your.domain.org
+
+
+[Security]
+# Whether or not to enable HTTPS on the server.
+# Needs to be turned off for the tests.
+enableHTTPS: false
+
+# The absolute path to the app signing keystore
+keyStorePathSecurity: your/path/SecurityKeystore
+
+# The password of the security keystore
+storePassSecurity: security_password
 
 
 [Directories]
@@ -728,11 +754,12 @@ fi
 ```
 
 ### Where is this server deployed?
-As discussed with Enrico, the server is deployed on the server he gave us on port 443: [http://lapbroyg58.informatik.tu-muenchen.de:443](http://lapbroyg58.informatik.tu-muenchen.de:443).
+As discussed with Enrico, the server is deployed on the server he gave us on port 443: [https://lapbroyg58.informatik.tu-muenchen.de:443](https://lapbroyg58.informatik.tu-muenchen.de:443).
 
 ### What are the other features of the server?
 
-As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
+As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We have to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
+ * HTTPS support which is an essential feature for the security of the server since it makes tempering with the APKs sent to the server and received from the server harder.
  * Fetching and storing of metadata from a remote XML file like the one F-Droid uses at https://f-droid.org/repo/index.xml. The metadata then gets associated with APKs as soon as they are instrumented by the background APK fetching or by sending an instrumentation request to the server directly.
  * Endpoints for a list of all metadata or metadata of instrumented APKs on the server.
  * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open to receive and handle requests. This has been tested with fetching APKs from F-Droid and trying to instrument them with a 1 minute timeout. 
@@ -742,7 +769,7 @@ As you can see on the [RAML](http://raml.org/), there are other endpoints than t
 
 We think that in order to have an interesting amount of testers, we need to already have an amount of apps which are instrumented so that the user can understand how precious and easy this instrumentation could be.
 
-Therefore, we have instrumented many apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy. Keep in mind, however, that we have not implemented secure HTTPS connections and there are no hash checks or anything like that. For the server to really be used by people, features like this have to be implemented. 
+Therefore, we have instrumented many apps from the [FDroid Repository](https://f-droid.org/), an open source Android Application Market and we propose to the users to download them via our "Play Store Tab". All of these apps have been instrumented so they can actually be sure that these apps will respect their user policy.
 
 ![PlayStore](http://i.imgur.com/DZ6Tl8X.png)
 
@@ -756,7 +783,7 @@ Yes! That was an issue and we actually solved it using the simplest possible sol
 Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be re-instrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
 ### Limitations of the server
- * One big limitation of the server is security: All interaction is done via HTTP. Therefore, you can not be sure the app you receive from the server or send to the server was not tempered with. It could additionally be implemented to have the app check the hash of the APK with the server before installing it. 
+ * It is not checked whether the APK you receive corresponds to the one sent by the server. It could additionally be implemented to have the app check the hash of the APK with the server before installing it. 
  * Overall robustness: The backend for the service has been written by Sebastian alone and has not been thoroughly tested. Therefore while the basic use cases work with the Sentinel app and the server, other cases might not be handled well by the server. To tackle this issue, more people testing and developing the server would be needed.
  * It has an limited amount of RAM like every machine, so we suppose that sending it 1000's of apps is very likely to make it crash or lead to unexpected errors.
  * Due to a fatal error while fetching F-Droid APKs that is detected by the Java Runtime Environment that happens outside of the Java Virtual Machine in native code in the frame sqlite-3.8.11.2-3fc6f6da-4c38-4319-bac9-b596f7d5cbc6-libsqlitejdbc.so+0x64427, the server however crashes after a few hours. This may be solved by investigating the error. We used OpenJDK Runtime Environment (8.0_66-b17) and sqlite-jdbc 3.8.11.2 for running the server. After implementing more thread safe access to the database, this issue seems to be resolved.

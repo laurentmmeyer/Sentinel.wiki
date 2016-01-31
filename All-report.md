@@ -777,3 +777,5 @@ Unfortunately, we didn't manage to get the whole stack and ended with a major pr
 We hope that we can solve this bug in few hours because it is the last step to a whole functioning product (from choosing your app to running it with the constraints of a policy).
 
 Nevertheless, you can use the old appPDPj to deploy the policies and you will basically end up with the same result (you just need to install it).
+
+# Conclusion

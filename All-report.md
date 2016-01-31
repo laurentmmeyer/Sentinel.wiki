@@ -524,8 +524,8 @@ Note: The hashes used in the implementation of the server always correspond to t
  * Because we want that other devs try our server code, we made its configuration pretty simple and devs just have to follow the steps described there:
 
 
-### Dependencies
-We used this instrumentation server implementation on a debian server. For most of the dependencies below you can use "apt-get install packagename" to install them. 
+### Dependencies of the server
+We used this instrumentation server implementation on a Debian server. For most of the dependencies below you can use "apt-get install packagename" to install them. 
 
 Install Java http://openjdk.java.net/install/
 
@@ -545,13 +545,15 @@ All of the above except the android jar file have to be added to your [PATH] (ht
 
 ### Running the server
 The steps to get the server running are as follows:
+
 ```
-Run in a terminal
+Run in a terminal:
 git clone https://github.com/mlin2/InstrumentationServer.git
 
 cd InstrumentationServer
 
 Create a config.ini:
+ * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 The instrumentation server needs a file named config.ini in the project root folder. This is an example of what the config file must include:
 ```
 ```
@@ -637,59 +639,6 @@ This command will run the server with the configuration specified in the config 
 mvn exec:java
 
 ```
-
- * To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
-
-```
-[URL]
-# The URL the server will run on
-ServerUrl: http://your.domain.org
-
-
-[Port]
-# The port the server will run on
-ServerPort: 8080
-
-# In case the port to the server is forwarded, specify the forwarded port
-ForwardedPort: 8080
-
-
-[Directories]
-# The directory the files created for instrumentation should be saved in
-DataDirectory: your/path/InstrumentationServer/instrumentation-server-jobs
-
-# Should the directory be deleted after instrumentation?
-DeleteDataDirectory: false
-
-
-[Android Jar]
-# Path to android Jar
-androidJarPath: your/path/android-sdk-linux/platforms/android-19/android.jar
-
-[Keystore]
-# The absolute path to the keystore
-keyStorePath: your/path/Keystores/instrumentationKeystore
-
-# The alias of the keystore
-alias: instrumentationKeystore
-
-# The pass of the keystore
-storePass: your_password
-
-
-[Fetch]
-# Fetch APK metadata form F-Droid
-fetchMetadata:  false
-
-# The URL to the xml to fetch the metadata from
-metadataXmlURL: https://f-droid.org/repo/index.xml
-
-# Fetch APKs from F-Droid
-fetchFdroidApks: false
-
-TimeoutForApkFetchingInMinutes: 1
-```
-
 
 ### The issues we faced:
  * The RAML-To-Java code from the code generator could have been better because the handling of multipart is a [bit cranky](https://github.com/mulesoft/raml-for-jax-rs/issues/105) and forced us to do hack fixes. We manually edited generated endpoint interfaces to use Jersey Multipart form-data features in the generated.workaround package. This requires merging the interfaces after changing the RAML file and generating the code with the generated interfaces.

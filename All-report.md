@@ -570,7 +570,7 @@ ServerUrl: http://your.domain.org
 ServerPort: 8080
 
 # In case the port to the server is forwarded, specify the forwarded port
-ForwardedPort: 8080
+ForwardedPort: 443
 
 
 [Directories]
@@ -578,7 +578,7 @@ ForwardedPort: 8080
 DataDirectory: your/path/InstrumentationServer/instrumentation-server-jobs
 
 # Should the directory be deleted after instrumentation?
-DeleteDataDirectory: false
+DeleteDataDirectory: true
 
 
 [Android Jar]
@@ -598,13 +598,13 @@ storePass: your_password
 
 [Fetch]
 # Fetch APK metadata form F-Droid
-fetchMetadata:  false
+fetchMetadata:  true
 
 # The URL to the xml to fetch the metadata from
 metadataXmlURL: https://f-droid.org/repo/index.xml
 
 # Fetch APKs from F-Droid
-fetchFdroidApks: false
+fetchFdroidApks: true
 
 TimeoutForApkFetchingInMinutes: 1
 ```

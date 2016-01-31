@@ -630,6 +630,8 @@ The [`Instrumentation-PEP`](https://github.com/lolobosse/DroidForce/tree/master/
 
 We had an issue running it because of the fact that Java doesn't have a proper implementation of the [`chdir`](http://perldoc.perl.org/functions/chdir.html) (in Perl) or [`os.chdir()`](http://www.tutorialspoint.com/python/os_chdir.htm) (in Python) (see [there](http://stackoverflow.com/a/840229/2545832)). So we decided not to lose time trying to find a solution and moved to an old-plain bash script! (of course, Laurent's idea, who else can come up with a bash in 2016?).
 
+In order to using new code for the Instrumentation, export the DroidForce Project at https://github.com/lolobosse/DroidForce2 as a jar and replace DroidForce.jar the InstrumentationDependencies folder with your new jar. A better solution would be to get the direct java invocation with DroidForce to run with the creators of DroidForce.
+
 Here is the 1970's style bash that saved our server:
 ```sh
 #!/bin/bash

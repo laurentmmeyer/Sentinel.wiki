@@ -673,12 +673,10 @@ As discussed with Enrico, the server is deployed on the server he gave us on por
 ### What are the other features of the server?
 
 As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
- * Fetching and storing of metadata from a remote XML file like the one F-Droid uses at https://f-droid.org/repo/index.xml
- * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open. This has been tested with fetching APKs from F-Droid and trying to instrument them with a 1 minute timeout. 
- * A list of the instrumented apps that are already instrumented and available on the server to be downloaded.
- * Of course an endpoint to get the apk corresponding to a given SHA512 Hash.
- * An endpoint that provides app logos.
-
+ * Fetching and storing of metadata from a remote XML file like the one F-Droid uses at https://f-droid.org/repo/index.xml. The metadata then gets associated with APKs as soon as they are instrumented by the background APK fetching or by sending an instrumentation request to the server directly.
+ * Endpoints for a list of all metadata or metadata of instrumented APKs on the server.
+ * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open to receive and handle requests. This has been tested with fetching APKs from F-Droid and trying to instrument them with a 1 minute timeout. 
+ * A list of the apps that are already instrumented and available on the server to be downloaded.
 
 ### The "PlayStore" feature
 

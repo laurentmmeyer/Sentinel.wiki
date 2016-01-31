@@ -43,7 +43,7 @@ A good consequence of this is that DroidForce doesn't require the root privilege
 
 ### But how can the apps be secured?
 
-Every app uses methods to receive data from the system. We name these methods `Sources`, and excluding the native ones (see the Limitations part), we can track and detected when they're called.
+Every app uses methods to receive data from the system. We name these methods `Sources`, and excluding the native ones (see the [Limitations](https://github.com/lolobosse/Sentinel/wiki/Technical-Report#droidforce-limitations-before-our-project) part), we can track and detect when they're called.
 An app also uses some methods to send data to some external services (typically SMS or Server). We name these methods `Sinks` and excluding the native ones, we know the name of them and can detect where they're called in the app.
 
 **So what about analysing the apps by passing them in a script which will mark where these sources and sinks are?**
@@ -52,7 +52,7 @@ That's what the InstrumentationPEP project was designed for! It basically takes 
 
 ### What? A boolean check?
 
-Yes! To be able to see which app is leaking your data and send viruses to its creator is already a really good thing, **what about avoiding these data to be sent in the first place?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will then return a boolean based on a user-defined policy.
+Yes! To be able to see which app is leaking your data and send viruses to its creator is already a really good thing, **what about avoiding these data to be sent?** Wouldn't that be better? And that's the whole point of the `DroidForce` project: we add the boolean check which will basically call a Decision Point at runtime which will then return a boolean based on a user-defined policy.
 
 ### Wait, wait policies that I need to define? Decision Point? What are you talking about?
 
@@ -153,7 +153,7 @@ A good overview of the basic structure is illustrated with this scheme:
 
 ![Server workflow](http://i.imgur.com/GcKDHZ3.png)
 
-*Note that this does not cover the workflow of the whole application
+*Note that this does not cover the workflow of the whole application*
 
 #App Sentinel
 
@@ -164,13 +164,11 @@ The app is running from Android versions 4.0 to 4.4. We could probably have incl
 
 The workflow we had for the app was **"we build quick, we improve later"**, so if you look at the commit differences, you should see that they're pretty big and that the project has been rebuilt many times. It's partly due to the fact that the team has been constantly reducing, we were 6 at the beginning which means that we did the whole work with 3 people!
 
-So, basically, the first commits were setting the libs/model classes which we used to structured the app and build the UI with, and then we worked on connecting the app with the server and documenting/refractoring the code properly.
-
 ## Code quality and tests
 
-However, along the project we really tried to increase the code quality of the project and we introduced some unit tests, some component testing, and test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
+However, along the project we really tried to increase the code quality of the project and we introduced some unit tests, some component testing, and tried to have a decent test coverage. We wrote a lot of Javadoc and have an explicit header for almost every method.
 
-To run the tests, use an **emulator** which respects the requirements of the app (some permission issues could happen on some real devices) and use the `./gradlew connectedCheck`. You can access the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that the minimum viable features are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
+To run the tests, use an **emulator** which respects the requirements of the app (some permission issues could happen on some real devices and **DO NOT USE A GOOGLE EMULATOR**) and use the `./gradlew connectedCheck`. You can access the coverage at `sentinel/build/reports/coverage/debug/index.html` once the tests successfully pass. The coverage could be better but it is sufficient to ensure that the minimum viable features are working: we have the critical buttons displayed at the right moment and we retrieve all apps from the system in order to instrument them. Some other interesting detail: Laurent wrote the unit test and Pontus the Component tests (with the great [Espresso lib](http://google.github.io/android-testing-support-library/docs/espresso/index.html)).
 
 ## Policy Editor
 This part was supposed to be the easiest of the whole project but it was, by far, the most complicated one: Laurent was responsible for that and made 75% of his changes on this topic.
@@ -194,7 +192,7 @@ A limitation of Jibx: it fails to retain important information like TimeZone in 
 
 Actually this wasn't needed at all because the existing `app-PDPj-lib` is also doing a parsing with a repackaged version of JAXB (so we could have use it), the only problem for the team was we weren't sure if we will be kicking this `appPDPj-lib` from the project because none of us is very keen on its coding style. 
 
-So we found ourselves in a passiv state with that kind of screenshot
+So we found ourselves stuck with that kind of screenshot and wasn't really possible to go further.
 
 ![PolicyEditor](http://i.imgur.com/yBHVdoN.png)
 
@@ -225,12 +223,14 @@ Currently looking like this:
 
 For fun and for having a better design! (ok you may find that your file explorer is better than the one we did but the fun is still there!).
 
-Pontus wanted created these classes from A to Z only with a small code review at the end and they work perfectly and are almost fully tested (some error branches are missing though). We use them all over the app so that's why we decided to have our own: it is smoother and faster than having external intents.
+Pontus wanted created these classes from A to Z only with a small code review from Laurent at the end and they work perfectly and are almost fully tested (some error branches are missing though). We use them all over the app so that's why we decided to have our own: it is smoother and faster than having external intents (and of course more reliable).
 
 ![FileExplorer](http://i.imgur.com/Sc12ftB.png)
 
 
-Codewise, it's very simple; It starts of by getting the path to the external sdcard and saving that into a `String` value. Out of this string we make a new `File`, and pass it to a method  called "fill" which takes one `File` argument. In this method we list all the files in the filepath that has been given, and stores then in a `Array`. Each file is then displayed via a custom `ListAdapter` with a filename, last modified date, size in kB, and a lightweight icon (directory name, last modified date, number of containing files, and icon) if the file is a directory. Each file responds to an `OnListItemClick` listener, which depending on filetype, either opens the new directory of files (if folder) by using it with the method previously mentioned, returns its absolute path to parent activity (if appropriate file extension), or make a toast about which file extension that should be selected (file with wrong extension)
+Codewise, it's very simple; It starts of by getting the path to the external sdcard and saving that into a `String` value. Out of this string we make a new `File`, and pass it to a method  called "fill" which takes one `File` argument. In this method we list all the files in the filepath that has been given, and store them in a `Array`.
+
+Each file is then displayed via a custom `ListAdapter` with a filename, last modified date, size in kB, and a lightweight icon (directory name, last modified date, number of containing files, and icon). Each file responds to an `OnListItemClick` listener, which depending on filetype, either opens the new directory of files (if folder) by using it with the method previously mentioned, returns its absolute path to parent activity (if appropriate file extension), or make a toast about which file extension that should be selected (file with wrong extension has been selected)
 
 ### Limitations of the file explorer:
  * Some design errors like: [this funny one](https://github.com/lolobosse/DroidForce/blob/policyUI/sentinel/src/main/java/de/tum/in/i22/sentinel/android/app/file_explorer/MenuObj.java#L50)
@@ -318,11 +318,11 @@ public class UploadTest extends AndroidTestCase {
 
 We wanted to put that in the report because we found that this mix of old school computer science and modern mobile development was pretty funny!
 
-## Getting the APK on the device
-Getting the APK on the device is something relatively easy because the Android Package Manager delivers the informations we need. However, we do not have any possibility to get the path from that tool. To do so we need to call the internal package manager and our solution is an asynchronous implementation of [this SO Solution](http://stackoverflow.com/a/11013175/2545832).
+## Getting the APK of the device
+Getting the APK on the device is something relatively easy because the Android Package Manager delivers the informations we need. However, we do not have any possibility to get the path from that tool. To do so we need to call the internal package manager and our solution is an asynchronous implementation of [this SO Solution](http://stackoverflow.com/a/11013175/2545832). This class could have been moved to an standalone open source project, it may be done in the future.
 
 ## Limitations of the app:
- * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to user
+ * The app has some useless views like the `ToServerFragment` which doesn't bring a lot to the user
  * Using two networking stacks in the app is a good choice in this context (short timeframe and two very different usages) but **it is absolutely not a good practice**: it can lead to an overconsumption of power due to a bad synchronisation of the call to the network chip. Moreover it increase the size of the RAM used because each lib has its own cache.
  * The process to get the installed APKs could have been an independent open source project included as a submodule; it would have been a better design. We'll try to put this part in a library to "help" the community (Objective: be published on Android Arsenal! :smile: ).
  * Copy the policies from the `res` to the filesystem at the start of the `MainActivity` is not very clever.

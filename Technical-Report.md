@@ -519,7 +519,7 @@ The database used for the project is [SQLite](https://www.sqlite.org/whentouse.h
 
 Note: The hashes used in the implementation of the server always correspond to the uninstrumented versions of APKs because we try to receive data from already having an APK that is not yet instrumented.
 
-### Why is that cool?
+### Why is all of that cool?
  * If we change the RAML, the endpoints and model classes can be generated again. Therefore much less implementation is required for changing the REST API.
  * It integrates well with Maven
  * It's just clean software engineering.
@@ -539,6 +539,8 @@ Install SQLite https://www.sqlite.org/download.html
 Install zipalign http://developer.android.com/tools/help/zipalign.html
 
 Get an android jar http://developer.android.com/sdk/index.html
+
+Generate a [keystore](https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores) for signing of APKs and if you want to offer HTTPS support also for the certificates.
 
 You already should have it if you are running linux but in case you don't, you also need the timeout program that can be found in gnu coreutils.
 
@@ -626,7 +628,7 @@ The tests for the server additionally need a config file at src/test/java/org/se
 
 ```ini
 [URL]
-# The URL the server will run on
+# The URL the server will run on.
 ServerUrl: http://localhost
 
 
@@ -636,8 +638,6 @@ ServerPort: 8080
 
 # In case the port to the server is forwarded, specify the forwarded port
 ForwardedPort: 8080
-
-ServerUrl: https://your.domain.org
 
 
 [Security]

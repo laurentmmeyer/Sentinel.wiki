@@ -673,19 +673,12 @@ As discussed with Enrico, the server is deployed on the server he gave us on por
 ### What are the other features of the server?
 
 As you can see on the [RAML](http://raml.org/), there are other endpoints than the instrumentation of apps. We've to admit that the biggest and most interesting feature is the instrumentation but we also have *nice-to-have* features like:
+ * Fetching and storing of metadata from a remote XML file like the one F-Droid uses at https://f-droid.org/repo/index.xml
+ * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open. This has been tested with fetching APKs from F-Droid and trying to instrument them with a 1 minute timeout. 
  * A list of the instrumented apps that are already instrumented and available on the server to be downloaded.
  * Of course an endpoint to get the apk corresponding to a given SHA512 Hash.
  * An endpoint that provides app logos.
- * Fetching and instrumenting of remote repository APKs in the background while also leaving the instrumentation service open. This has been tested with fetching APKs from F-Droid and trying to instrument them with a 1 minute timeout. 
 
-### How does the server return the application? The instrumentation can take so much time!
-
-Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet
-
-![Chart](http://i.imgur.com/X3NikMR.png)
-
-
-Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be re-instrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
 ### The "PlayStore" feature
 
@@ -695,6 +688,14 @@ Therefore, we have instrumented many apps from the [FDroid Repository](https://f
 
 ![PlayStore](http://i.imgur.com/DZ6Tl8X.png)
 
+### How does the server return the application? The instrumentation can take so much time!
+
+Yes! That was an issue and we actually solved it using the simplest possible solution: from the app, we give the the ability to the user to check if the app is available for download (if the instrumentation has been successful) and if the server returns 200, we pull the app ; if the server returns something else, we do not mind and tell the user that the app is not ready yet
+
+![Chart](http://i.imgur.com/X3NikMR.png)
+
+
+Also to reduce the computation needed on the server, we hash the app and when it is the same, the app won't be re-instrumented. (You can see it on Pontus [scheme](#concretely-what-are-we-going-to-code))
 
 ### Limitations of the server
  * One big limitation of the server is security: All interaction is done via http. Therefore, you can not be sure the app you receive from the server or send to the server was not tempered with.

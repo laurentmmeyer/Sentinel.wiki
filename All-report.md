@@ -547,14 +547,14 @@ All of the above except the android jar file have to be added to your [PATH] (ht
 ### Running the server
 The steps to get the server running are as follows:
 
- ## Run in a terminal:
+Run in a terminal:
 ```
 git clone https://github.com/mlin2/InstrumentationServer.git
 
 cd InstrumentationServer
 
 ```
- ## Create a config.ini:
+Create a config.ini:
 To make things even easier, Laurent creates a config file at the time of the Python server and this `config.ini` file idea was reused by Sebastian in the current server project.
 The instrumentation server needs a file named config.ini in the project root folder. This is an example of what the config file must include:
 ```
@@ -607,7 +607,7 @@ fetchFdroidApks: false
 TimeoutForApkFetchingInMinutes: 1
 ```
 
- ## Lastly, run the following commands from your terminal:
+Lastly, run the following commands from your terminal:
 ```
 This will generate all the model classes and endpoint interfaces defined in InstrumentationServer/raml/iaas.raml
 mvn raml:generate
@@ -617,27 +617,6 @@ mvn test
 
 This command will run the server with the configuration specified in the config file "config.ini".
 mvn exec:java
-```
-
-
-
-
-```
-git clone https://github.com/mlin2/InstrumentationServer.git
-
-cd InstrumentationServer
-
-Create a config.ini
-
-This will download all the maven dependencies and execute the tests.
-mvn test
-
-This will generate all the model classes and endpoint interfaces defined in InstrumentationServer/raml/iaas.raml
-mvn raml:generate
-
-This command will run the server with the configuration specified in the config file.
-mvn exec:java
-
 ```
 
 ### The issues we faced:
